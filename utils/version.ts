@@ -1,4 +1,4 @@
-const version:string = "2.1.41";
+const version:string = "2.1.42";
 const versions:string[] = [
     `V${version}`,
     `v${version}`,
