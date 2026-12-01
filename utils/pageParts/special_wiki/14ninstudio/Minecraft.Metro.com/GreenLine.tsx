@@ -86,6 +86,11 @@ export default function GreenLine(){
                     <PassingStation/>
                 </tr>
                 <tr>
+                    <th style={{ color:LineColor }}><ruby>杆琳山<rt>かんりんやま</rt></ruby> GR16</th>
+                    <StopStation/>
+                    <PassingStation/>
+                </tr>
+                <tr>
                     <th style={{ color:LineColor }}>メサ<ruby>湖<rt>こ</rt></ruby> GR17</th>
                     <StopStation/>
                     <PassingStation/>
