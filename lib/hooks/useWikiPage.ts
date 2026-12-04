@@ -50,24 +50,13 @@ export function useWikiPage({
 
     let pageSlugStr: string = 'FrontPage';
 
-    if (router.isReady) {
-        if (isEdit) {
-            if (typeof pageQuery === 'string' && pageQuery) {
-                pageSlugStr = pageQuery;
-            } else if (Array.isArray(pageSlug) && pageSlug.length > 0) {
-                pageSlugStr = pageSlug.join('/');
-            }
-        } else {
-            if (Array.isArray(pageSlug) && pageSlug.length > 0) {
-                pageSlugStr = pageSlug.join('/');
-            } else if (typeof pageQuery === 'string' && pageQuery) {
-                pageSlugStr = pageQuery;
-            }
-        }
-    } else if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined') {
         const urlParams = new URLSearchParams(window.location.search);
         const queryPage = urlParams.get('page');
-        if (isEdit && queryPage) {
+        const queryCmd = urlParams.get('cmd');
+        const isEditing = queryCmd === 'edit';
+
+        if (isEditing && queryPage) {
             pageSlugStr = queryPage;
         } else {
             const segments = window.location.pathname.split('/').filter(Boolean);
@@ -76,6 +65,14 @@ export function useWikiPage({
             if (pageSegments.length > 0) {
                 pageSlugStr = pageSegments.join('/');
             }
+        }
+    } else {
+        if (isEdit && typeof pageQuery === 'string' && pageQuery) {
+            pageSlugStr = pageQuery;
+        } else if (Array.isArray(pageSlug) && pageSlug.length > 0) {
+            pageSlugStr = pageSlug.join('/');
+        } else if (typeof pageQuery === 'string' && pageQuery) {
+            pageSlugStr = pageQuery;
         }
     }
 
