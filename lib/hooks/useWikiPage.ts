@@ -50,29 +50,23 @@ export function useWikiPage({
 
     let pageSlugStr: string = 'FrontPage';
 
-    if (typeof window !== 'undefined') {
-        const urlParams = new URLSearchParams(window.location.search);
-        const queryPage = urlParams.get('page');
-        const queryCmd = urlParams.get('cmd');
-        const isEditing = queryCmd === 'edit';
+    const activeQueryPage = 
+        typeof pageQuery === 'string' && pageQuery 
+            ? pageQuery 
+            : (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('page') : null);
 
-        if (isEditing && queryPage) {
-            pageSlugStr = queryPage;
-        } else {
-            const segments = window.location.pathname.split('/').filter(Boolean);
-            const wikiCount = Array.isArray(wikiSlug) ? wikiSlug.length : (wikiSlug ? 1 : 0);
-            const pageSegments = segments.slice(wikiCount);
-            if (pageSegments.length > 0) {
-                pageSlugStr = pageSegments.join('/');
-            }
-        }
-    } else {
-        if (isEdit && typeof pageQuery === 'string' && pageQuery) {
-            pageSlugStr = pageQuery;
-        } else if (Array.isArray(pageSlug) && pageSlug.length > 0) {
-            pageSlugStr = pageSlug.join('/');
-        } else if (typeof pageQuery === 'string' && pageQuery) {
-            pageSlugStr = pageQuery;
+    if (isEdit && activeQueryPage) {
+        pageSlugStr = activeQueryPage;
+    } else if (Array.isArray(pageSlug) && pageSlug.length > 0) {
+        pageSlugStr = pageSlug.join('/');
+    } else if (typeof pageQuery === 'string' && pageQuery) {
+        pageSlugStr = pageQuery;
+    } else if (typeof window !== 'undefined') {
+        const segments = window.location.pathname.split('/').filter(Boolean);
+        const wikiParts = wikiSlugStr.split('/').filter(Boolean);
+        const pageSegments = segments.filter(seg => seg !== 'wiki' && !wikiParts.includes(seg));
+        if (pageSegments.length > 0) {
+            pageSlugStr = pageSegments.join('/');
         }
     }
 

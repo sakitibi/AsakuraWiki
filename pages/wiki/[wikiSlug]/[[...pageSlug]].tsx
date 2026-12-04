@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Script from 'next/script';
-import { GetStaticPaths, GetStaticProps } from 'next';
+import { GetServerSideProps } from 'next';
 
 import { WikiBanned, WikiDeleted } from '@/utils/pageParts/wiki/wiki_notfound';
 import WikiEditPage from '@/utils/pageParts/wiki/wiki_edit';
@@ -184,19 +184,24 @@ export default function WikiPage(props: WikiPageProps) {
     );
 }
 
-export const getStaticPaths: GetStaticPaths = async () => {
-    return {
-        paths: [],
-        fallback: 'blocking',
-    };
-};
-
-export const getStaticProps: GetStaticProps = async (context) => {
+export const getServerSideProps: GetServerSideProps = async (context) => {
     const params = context.params?.pageSlug;
     const wikiSlug = context.params?.wikiSlug;
 
+    const queryPage = context.query?.page;
+    const cmd = context.query?.cmd;
+    const isEditQuery = cmd === 'edit';
+
     const wikiSlugStr: string = Array.isArray(wikiSlug) ? wikiSlug.join('/') : wikiSlug ?? '';
-    const pageSlugStr: string = Array.isArray(params) ? params.join('/') : params ?? 'FrontPage';
+    
+    const pageSlugStr: string = 
+        (isEditQuery && typeof queryPage === 'string' && queryPage)
+            ? queryPage
+            : Array.isArray(params) 
+            ? params.join('/') 
+            : typeof params === 'string'
+            ? params
+            : 'FrontPage';
 
     if (/\.(map|js|css|ico|png|jpg|jpeg|gif|json|svg|woff2?|ttf|eot)$/i.test(pageSlugStr)) {
         return {
@@ -221,7 +226,6 @@ export const getStaticProps: GetStaticProps = async (context) => {
         const data = await fetchWikiStaticData(wikiSlugStr, pageSlugStr);
         return {
             props: data,
-            revalidate: data.errorMsg ? 10 : 60,
         };
     } catch (err: any) {
         return {
@@ -233,7 +237,6 @@ export const getStaticProps: GetStaticProps = async (context) => {
                 initialEditMode: 'public',
                 errorMsg: err?.message || 'ページ読み込み中にエラーが発生しました',
             },
-            revalidate: 10,
         };
     }
 };
