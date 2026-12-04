@@ -44,16 +44,26 @@ export function useWikiPage({
 
     const { wikiSlug, pageSlug, page: pageQuery } = router.query;
     const cmdStr: string = typeof router.query.cmd === 'string' ? router.query.cmd : '';
+    const isEdit: boolean = cmdStr === 'edit';
 
     const wikiSlugStr: string = Array.isArray(wikiSlug) ? wikiSlug.join('/') : wikiSlug ?? '';
-    const pageSlugStr: string =
-        typeof pageQuery === 'string'
-            ? pageQuery
-            : Array.isArray(pageSlug)
-            ? pageSlug.join('/')
-            : pageSlug ?? 'FrontPage';
 
-    const isEdit: boolean = cmdStr === 'edit';
+    let pageSlugStr: string = 'FrontPage';
+
+    if (isEdit) {
+        if (typeof pageQuery === 'string' && pageQuery) {
+            pageSlugStr = pageQuery;
+        } else if (Array.isArray(pageSlug) && pageSlug.length > 0) {
+            pageSlugStr = pageSlug.join('/');
+        }
+    } else {
+        if (Array.isArray(pageSlug) && pageSlug.length > 0) {
+            pageSlugStr = pageSlug.join('/');
+        } else if (typeof pageQuery === 'string' && pageQuery) {
+            pageSlugStr = pageQuery;
+        }
+    }
+
     const special_wiki_list_found = special_wiki_list.find(value => value === wikiSlugStr);
     const ban_wiki_list_found = ban_wiki_list.find(value => value === wikiSlugStr);
     const deleted_wiki_list_found = deleted_wiki_list.find(value => value === wikiSlugStr);
