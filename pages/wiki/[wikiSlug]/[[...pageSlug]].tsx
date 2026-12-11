@@ -71,6 +71,77 @@ export default function WikiPage(props: WikiPageProps) {
         console.log('[isBot]', bot);
     }, []);
 
+    useEffect(() => {
+        if (typeof window === 'undefined' || isEdit) return;
+
+        const SPEED_PX_PER_SEC = 120;
+
+        const updateDuration = (el: HTMLElement) => {
+            const distance = el.scrollWidth;
+            if (distance <= 0) return;
+
+            const durationSec = distance / SPEED_PX_PER_SEC;
+            el.style.setProperty('--distance', `${distance}px`);
+            el.style.animationDuration = `${durationSec}s`;
+            el.style.animationTimingFunction = 'linear';
+
+            el.style.animationName = 'none';
+            void el.offsetWidth;
+            el.style.animationName = '';
+        };
+
+        const resizeObserver = new ResizeObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.target instanceof HTMLElement) {
+                    updateDuration(entry.target);
+                }
+            }
+        });
+
+        const observeMarquee = (el: HTMLElement) => {
+            if (!el.classList.contains('marqueeBase')) return;
+            if (el.dataset.marqueeBound === 'true') {
+                updateDuration(el);
+                return;
+            }
+            el.dataset.marqueeBound = 'true';
+            resizeObserver.observe(el);
+            updateDuration(el);
+        };
+
+        const scanAndObserve = (root: ParentNode) => {
+            if (root instanceof HTMLElement && root.classList.contains('marqueeBase')) {
+                observeMarquee(root);
+            }
+            root.querySelectorAll?.('.marqueeBase').forEach((node) => {
+                if (node instanceof HTMLElement) observeMarquee(node);
+            });
+        };
+
+        const targetRoot = document.getElementById('contents-wrapper') ?? document.body;
+        scanAndObserve(targetRoot);
+
+        const mutationObserver = new MutationObserver((mutations) => {
+            for (const mutation of mutations) {
+                mutation.addedNodes.forEach((node) => {
+                    if (node instanceof HTMLElement) {
+                        scanAndObserve(node);
+                    }
+                });
+            }
+        });
+
+        mutationObserver.observe(targetRoot, {
+            childList: true,
+            subtree: true,
+        });
+
+        return () => {
+            mutationObserver.disconnect();
+            resizeObserver.disconnect();
+        };
+    }, [isEdit, parsedPreview, isBot]);
+
     const isPageNotFound = props.errorMsg === 'ページが見つかりませんでした';
     const shouldShowError = props.errorMsg && !props.initialPage && !(isEdit && isPageNotFound);
 

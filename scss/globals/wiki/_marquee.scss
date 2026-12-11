@@ -1,34 +1,23 @@
-// サイズ定義
-$marquee-sizes: (
-    xl: 1100%,
-    md: 800%,
-    sm: 600%
-);
+$marquee-speed: 120;
 
-// アニメーション定義
-$marquee-types: (
-    once: 0%,
-    default: -100%,
-    alternate: -100%
-);
-
-// Base
 .marqueeBase {
+    --speed: #{$marquee-speed};
+    --distance: 600px;
+    --duration: calc(var(--distance) / var(--speed) * 1s);
+
     display: inline-block;
-    animation-timing-function: ease-in-out;
+    white-space: nowrap;
+    animation-name: marquee-scroll;
+    animation-duration: var(--duration);
+    animation-timing-function: linear;
     animation-fill-mode: forwards;
 }
 
-// keyframes 生成
-@each $size, $start in $marquee-sizes {
-    @each $type, $end in $marquee-types {
-        @keyframes scroll-#{$type}-#{$size} {
-            0% {
-                transform: translateX(#{$start});
-            }
-            100% {
-                transform: translateX(#{$end});
-            }
-        }
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0%);
+    }
+    to {
+        transform: translateX(-100%);
     }
 }
