@@ -3,7 +3,7 @@ $marquee-speed: 100;
 .marqueeBase {
     --speed: #{$marquee-speed};
     --distance: 600px;
-    --duration: calc(var(--distance) / var(--speed) * 1s);
+    --duration: calc((var(--distance) / 1px) / var(--speed) * 1s);
 
     display: inline-block;
     white-space: nowrap;
