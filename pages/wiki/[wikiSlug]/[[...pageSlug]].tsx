@@ -80,8 +80,12 @@ export default function WikiPage(props: WikiPageProps) {
             const width = el.scrollWidth;
             if (width <= 0) return;
 
-            const distance = Math.round(width * 1.5);
+            let distance = Math.round(width * 1.5);
             const prevDistance = el.dataset.marqueeDistance;
+
+            if (distance < 600) {
+                distance = 600;
+            }
 
             el.style.setProperty('--speed', `${SPEED_PX_PER_SEC}`);
             el.style.setProperty('--distance', `${distance}px`);
