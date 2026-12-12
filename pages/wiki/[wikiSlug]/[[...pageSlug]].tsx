@@ -80,10 +80,14 @@ export default function WikiPage(props: WikiPageProps) {
             const width = el.scrollWidth;
             if (width <= 0) return;
 
-            const distance = width * 1.5;
+            const distance = Math.round(width * 1.5);
+            const prevDistance = el.dataset.marqueeDistance;
 
             el.style.setProperty('--speed', `${SPEED_PX_PER_SEC}`);
             el.style.setProperty('--distance', `${distance}px`);
+
+            if (prevDistance === String(distance)) return;
+            el.dataset.marqueeDistance = String(distance);
 
             const currentName = el.style.animationName || getComputedStyle(el).animationName;
             if (currentName && currentName !== 'none') {
