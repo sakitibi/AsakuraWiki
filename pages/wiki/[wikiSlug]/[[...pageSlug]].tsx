@@ -76,14 +76,14 @@ export default function WikiPage(props: WikiPageProps) {
 
         const SPEED_PX_PER_SEC = 100;
 
-        const updateDuration = (el: HTMLElement) => {
-            const distance = el.scrollWidth;
-            if (distance <= 0) return;
+        const updateMarquee = (el: HTMLElement) => {
+            const width = el.scrollWidth;
+            if (width <= 0) return;
 
-            const durationSec = distance / SPEED_PX_PER_SEC;
+            const distance = width * 1.5;
+
+            el.style.setProperty('--speed', `${SPEED_PX_PER_SEC}`);
             el.style.setProperty('--distance', `${distance}px`);
-            el.style.setProperty('--duration', `${durationSec}s`);
-            el.style.animationDuration = `${durationSec}s`;
 
             const currentName = el.style.animationName || getComputedStyle(el).animationName;
             if (currentName && currentName !== 'none') {
@@ -96,7 +96,7 @@ export default function WikiPage(props: WikiPageProps) {
         const resizeObserver = new ResizeObserver((entries) => {
             for (const entry of entries) {
                 if (entry.target instanceof HTMLElement) {
-                    updateDuration(entry.target);
+                    updateMarquee(entry.target);
                 }
             }
         });
@@ -104,12 +104,12 @@ export default function WikiPage(props: WikiPageProps) {
         const observeMarquee = (el: HTMLElement) => {
             if (!el.classList.contains('marqueeBase')) return;
             if (el.dataset.marqueeBound === 'true') {
-                updateDuration(el);
+                updateMarquee(el);
                 return;
             }
             el.dataset.marqueeBound = 'true';
             resizeObserver.observe(el);
-            updateDuration(el);
+            updateMarquee(el);
         };
 
         const scanAndObserve = (root: ParentNode) => {

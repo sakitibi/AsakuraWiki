@@ -25,16 +25,11 @@ export const renderMarquee = ({ key, match }: PluginArgs): ReactNode => {
     const isSlide = slide === 'slide';
     const isAlternate = slide === 'alternate';
 
-    const safeText = typeof text === 'string' ? text : '';
-    const numericFontSize = size && /^\d+$/.test(size) ? Number(size) : 16;
-    const estimatedWidth = Math.max(120, safeText.length * numericFontSize);
-    const fallbackDurationSec = Number((estimatedWidth / MARQUEE_SPEED_PX_PER_SEC).toFixed(2)) + 10;
-
-    const animationStyle: React.CSSProperties = {
+    const animationStyle: React.CSSProperties & Record<string, string | number> = {
+        '--speed': MARQUEE_SPEED_PX_PER_SEC,
         display: 'inline-block',
         whiteSpace: 'nowrap',
         animationName: 'marquee-scroll',
-        animationDuration: `${fallbackDurationSec}s`,
         animationTimingFunction: isSlide || isAlternate ? 'ease-in-out' : 'linear',
         animationIterationCount: iterationCount,
         animationDirection: isAlternate ? 'alternate' : 'normal',
