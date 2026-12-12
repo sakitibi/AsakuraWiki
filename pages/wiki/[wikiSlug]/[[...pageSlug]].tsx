@@ -72,7 +72,7 @@ export default function WikiPage(props: WikiPageProps) {
     }, []);
 
     useEffect(() => {
-        if (typeof window === 'undefined' || isEdit) return;
+        if (typeof window === 'undefined') return;
 
         const SPEED_PX_PER_SEC = 120;
 
@@ -82,12 +82,15 @@ export default function WikiPage(props: WikiPageProps) {
 
             const durationSec = distance / SPEED_PX_PER_SEC;
             el.style.setProperty('--distance', `${distance}px`);
+            el.style.setProperty('--duration', `${durationSec}s`);
             el.style.animationDuration = `${durationSec}s`;
-            el.style.animationTimingFunction = 'linear';
 
-            el.style.animationName = 'none';
-            void el.offsetWidth;
-            el.style.animationName = '';
+            const currentName = el.style.animationName || getComputedStyle(el).animationName;
+            if (currentName && currentName !== 'none') {
+                el.style.animationName = 'none';
+                void el.offsetWidth;
+                el.style.animationName = currentName;
+            }
         };
 
         const resizeObserver = new ResizeObserver((entries) => {
@@ -118,7 +121,7 @@ export default function WikiPage(props: WikiPageProps) {
             });
         };
 
-        const targetRoot = document.getElementById('contents-wrapper') ?? document.body;
+        const targetRoot = document.body;
         scanAndObserve(targetRoot);
 
         const mutationObserver = new MutationObserver((mutations) => {

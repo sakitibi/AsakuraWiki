@@ -15,34 +15,46 @@ import { ParserFn } from '@/components/plugins/Function';
 
 export const safeTrim = (v: unknown) => typeof v === 'string' ? v.trim() : '';
 
+const MARQUEE_SPEED_PX_PER_SEC = 120;
+
 export const renderMarquee = ({ key, match }: PluginArgs): ReactNode => {
     const [, text, loop, slide, bgColor, color, size] = match;
     const fontSize = size ? `${size}px` : 'inherit';
     const iterationCount = loop && /^\d+$/.test(loop) ? Number(loop) : 'infinite';
 
-    let sizeSuffix: 'xl' | 'sm' | 'md' = 'xl';
-    if (typeof window !== 'undefined') {
-        const screenWidth = window.innerWidth;
-        if (screenWidth < 700) sizeSuffix = 'sm';
-        else if (screenWidth < 1000) sizeSuffix = 'md';
-    }
+    const isSlide = slide === 'slide';
+    const isAlternate = slide === 'alternate';
 
-    const animationBase = slide === 'slide' ? 'scroll-slide-once' : slide === 'alternate' ? 'scroll-alternate' : 'scroll-default';
-    const animationName = `${animationBase}-${sizeSuffix}`;
+    const safeText = typeof text === 'string' ? text : '';
+    const numericFontSize = size && /^\d+$/.test(size) ? Number(size) : 16;
+    const estimatedWidth = Math.max(120, safeText.length * numericFontSize);
+    const fallbackDurationSec = Number((estimatedWidth / MARQUEE_SPEED_PX_PER_SEC).toFixed(2));
 
     const animationStyle: React.CSSProperties = {
-        animationName,
-        animationDuration: slide === 'slide' ? '5s' : slide === 'alternate' ? '7s' : '15s',
-        animationTimingFunction: slide === 'slide' || slide === 'alternate' ? 'ease-in-out' : 'linear',
-        animationIterationCount: iterationCount,
-        animationDirection: slide === 'alternate' ? 'alternate' : 'normal',
-        animationFillMode: slide === 'slide' ? 'forwards' : 'none',
         display: 'inline-block',
+        whiteSpace: 'nowrap',
+        animationName: 'marquee-scroll',
+        animationDuration: `${fallbackDurationSec}s`,
+        animationTimingFunction: isSlide || isAlternate ? 'ease-in-out' : 'linear',
+        animationIterationCount: iterationCount,
+        animationDirection: isAlternate ? 'alternate' : 'normal',
+        animationFillMode: isSlide ? 'forwards' : 'none',
     };
 
     return (
-        <div key={key} style={{ overflow: 'hidden', whiteSpace: 'nowrap', backgroundColor: bgColor ?? 'transparent', color: color ?? 'inherit', fontSize }}>
-            <div style={animationStyle}>{text}</div>
+        <div
+            key={key}
+            style={{
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+                backgroundColor: bgColor ?? 'transparent',
+                color: color ?? 'inherit',
+                fontSize,
+            }}
+        >
+            <div className="marqueeBase" style={animationStyle}>
+                {text}
+            </div>
         </div>
     );
 };

@@ -47,6 +47,7 @@ export default function NewsPage() {
                     <main style={{ padding: '2rem', flex: 1 }}>
                         <h1>『公式』あさクラニュース!</h1>
                         <ul>
+                            <li>2026/12/12 <a href="/news/2026/12/12/1">おちび私鉄で一部の駅を冬季運休</a></li>
                             <li>2026/11/12 <a href="/news/2026/11/12/1">{company}社内で大体育祭を実施します!</a></li>
                             <li>2026/11/08 <a href="/news/2026/11/08/1">あさクラWikiのREST APIをv3にアップグレードしました。</a></li>
                             <li>2026/10/12 <a href="/news/2026/10/12/1">昨日、役員選挙をしました。今日、社員総会をしました。</a></li>
