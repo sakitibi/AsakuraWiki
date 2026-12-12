@@ -74,7 +74,7 @@ export default function WikiPage(props: WikiPageProps) {
     useEffect(() => {
         if (typeof window === 'undefined') return;
 
-        const SPEED_PX_PER_SEC = 120;
+        const SPEED_PX_PER_SEC = 100;
 
         const updateDuration = (el: HTMLElement) => {
             const distance = el.scrollWidth;

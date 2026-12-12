@@ -15,7 +15,7 @@ import { ParserFn } from '@/components/plugins/Function';
 
 export const safeTrim = (v: unknown) => typeof v === 'string' ? v.trim() : '';
 
-const MARQUEE_SPEED_PX_PER_SEC = 120;
+const MARQUEE_SPEED_PX_PER_SEC = 100;
 
 export const renderMarquee = ({ key, match }: PluginArgs): ReactNode => {
     const [, text, loop, slide, bgColor, color, size] = match;
@@ -28,7 +28,7 @@ export const renderMarquee = ({ key, match }: PluginArgs): ReactNode => {
     const safeText = typeof text === 'string' ? text : '';
     const numericFontSize = size && /^\d+$/.test(size) ? Number(size) : 16;
     const estimatedWidth = Math.max(120, safeText.length * numericFontSize);
-    const fallbackDurationSec = Number((estimatedWidth / MARQUEE_SPEED_PX_PER_SEC).toFixed(2));
+    const fallbackDurationSec = Number((estimatedWidth / MARQUEE_SPEED_PX_PER_SEC).toFixed(2)) + 10;
 
     const animationStyle: React.CSSProperties = {
         display: 'inline-block',
