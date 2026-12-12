@@ -15,9 +15,9 @@ $marquee-speed: 120;
 
 @keyframes marquee-scroll {
     from {
-        transform: translateX(50%);
+        transform: translateX(600px);
     }
     to {
-        transform: translateX(-100%);
+        transform: translateX(calc(var(--distance) * -1));
     }
 }
