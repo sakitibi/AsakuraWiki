@@ -110,12 +110,13 @@ export default function MinecraftRelayCool(){
                                     </colgroup>
                                     <tbody>
                                         {Object.entries(videos).map(([key, value], index) => {
+                                            const video_link = value.video_id/* + `&list=${playListId}&index=${index + 1}`*/;
                                             return (
                                                 <tr style={{height: '21.0px'}} key={`MRV-${key}`}>
                                                     <td style={TdStyles}>{value.time}</td>
                                                     <td style={TdStyles}>
                                                         {value.video_id ?
-                                                            <a className="video_link" href={value.video_id + `&list=${playListId}&index=${index + 1}`}>{key}</a> : key}
+                                                            <a className="video_link" href={video_link}>{key}</a> : key}
                                                     </td>
                                                 </tr>
                                             )
