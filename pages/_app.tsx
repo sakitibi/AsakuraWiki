@@ -137,6 +137,7 @@ export default function AsakuraWiki({ Component, pageProps }: CustomAppProps) {
 
             {!isBot && (
                 <div style={{ textAlign: 'center', fontSize: '20px' }}>
+                    <p><b><a href="/news/2026/12/16/1">2026年12月31日(木)に今年のマイクラリレーを開催します!</a></b></p>
                     <p><b>警告 名前は長い方が有利は悪質なAmongUsの荒らしです、<br/><a href="https://sakitibi.github.io/14nin.com/nmng_kinkyujitai">詳しくはこちら</a></b></p>
                 </div>
             )}
