@@ -20,13 +20,54 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     };
 }
 
-export default function MinecraftRelay(){
+export default function MinecraftRelayCool(){
     const [menuStatus, setMenuStatus] = useState<boolean>(false);
+    const playListId = "PLM8yIDfVIOcU";
     const videos: Object = {
-        "": {
-            "video_id": "",
-            "time": ""
-        }
+        "アットおどろく:マルベロス": {
+            video_id: "https://youtube.com/@odoroku_o_o",
+            time: "10:00"
+        },
+        "めめんともり": {
+            video_id: "https://youtube.com/@Memento-mori",
+            time: "10:15"
+        },
+        "ぼんじゅうる / ドズル社": {
+            video_id: "https://youtube.com/@bonj55",
+            time: "10:30"
+        },
+        "あかさかの箱": {
+            video_id: "https://youtube.com/@akasakabox",
+            time: "10:45"
+        },
+        "ぷちぷち【ぷちひなフレンズ】": {
+            video_id: "https://youtube.com/@putiputi_dayo",
+            time: "11:00"
+        },
+        "ウパパロン": {
+            video_id: "https://youtube.com/@upapalon25",
+            time: "11:15"
+        },
+        "みぞれch": {
+            video_id: "https://youtube.com/@mizore471",
+            time: "11:30"
+        },
+        "さかいさんだー": {
+            video_id: "https://youtube.com/@Sakai_Thunder",
+            time: "11:45"
+        },
+        "カズゲームズ/Gaming Kazu": {
+            video_id: "https://youtube.com/@kazukura",
+            time: "12:00"
+        },
+        "ヒナの隠れ家": {
+            video_id: "https://youtube.com/@HinaRuka21",
+            time: "12:15"
+        },
+        "SKNewRoles(投稿のみ)": {
+            video_id: "https://youtube.com/@SKNewRoles/posts",
+            time: "12:30"
+        },
     };
     useEffect(() => {
         if (typeof document !== 'undefined' && typeof window !== "undefined") {
@@ -36,13 +77,6 @@ export default function MinecraftRelay(){
             };
         }
     }, [menuStatus]);
-    useEffect(() => {
-        if(!document) return;
-        const video_link = document.getElementsByClassName("video_link") as HTMLCollectionOf<HTMLAnchorElement>;
-        for(let i = 0;i < video_link.length;i++){
-            video_link[i].href = video_link[i].href + `&list=PLDsY7IAMYhhggK-LpIEx23u8ZYc06m4xM&index=${i + 1}`
-        }
-    }, []);
     const handleClick = () => {
         setMenuStatus(prev => !prev);
     };
@@ -55,12 +89,12 @@ export default function MinecraftRelay(){
             <div className={styles.contentsWrapper}>
                 <HeaderJp handleClick={handleClick}/>
                 <div className={styles.contents}>
-                    <LeftMenuJp URL="/minecraft/relay/many-many-many" rupages="false"/>
+                    <LeftMenuJp URL="/minecraft/relay/cool" rupages="false"/>
                     <main style={{ padding: '2rem', flex: 1 }}>
                         <h1 className={styles.MC_Heading_1}>マイクラリレー 2026 〜クールに決めよう！〜</h1>
                         <p>ロシア語ページ無くてごめんなさい、</p>
                         <p>開催時間: 2026年12月31日(木) 10:00〜21:00</p>
-                        <p>再生リスト: <a href="https://youtube.com/playlist?list=PLM8yIDfVIOcU">ここ</a></p>
+                        <p>再生リスト: <a href={`https://youtube.com/playlist?list=${playListId}`}>ここ</a></p>
                         <p>参加者:</p>
                         <section className={`${styles.MC_Bg_Inherit} ${styles.MC_Theme_Vanilla}`}>
                             <div className={styles.MC_articleGridA_sectionRef}></div>
@@ -71,12 +105,13 @@ export default function MinecraftRelay(){
                                         <col width="343"/>
                                     </colgroup>
                                     <tbody>
-                                        {Object.entries(videos).map(([key, value]) => {
+                                        {Object.entries(videos).map(([key, value], index) => {
                                             return (
                                                 <tr style={{height: '21.0px'}} key={`MRV-${key}`}>
                                                     <td style={TdStyles}>{value.time}</td>
                                                     <td style={TdStyles}>
-                                                        <a className="video_link" href={value.video_id}>{key}</a>
+                                                        {value.video_id ?
+                                                            <a className="video_link" href={value.video_id + `&list=${playListId}&index=${index + 1}`}>{key}</a> : key}
                                                     </td>
                                                 </tr>
                                             )
