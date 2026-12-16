@@ -76,6 +76,22 @@ export default function MinecraftRelayCool(){
             video_id: "https://youtube.com/@Latte1729",
             time: "13:15"
         },
+        "べるちゃんねる！": {
+            video_id: "https://youtube.com/@bell_shiny",
+            time: "13:30"
+        },
+        "和音GAMES / わおんげーむず": {
+            video_id: "https://youtube.com/@waongames",
+            time: "13:45"
+        },
+        "きゅうのすけch": {
+            video_id: "https://youtube.com/@kyunosuke_odomin",
+            time: "14:00"
+        },
+        "さぁーもんch【ゆっくり実況】": {
+            video_id: "https://youtube.com/@saamon",
+            time: "14:15"
+        },
     };
     useEffect(() => {
         if (typeof document !== 'undefined' && typeof window !== "undefined") {
