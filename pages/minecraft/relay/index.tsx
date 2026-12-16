@@ -34,7 +34,7 @@ export default function MinecraftRelay(){
                         <h1>マイクラリレー</h1>
                         <p>ロシア語ページ無くてごめんなさい、</p>
                         <p>次回のマイクラリレーは</p>
-                        <p><strong>マイクラリレー 〜 メニー! メニー! メニー! 〜</strong></p>
+                        <p><strong>マイクラリレー 〜クールに決めよう！〜</strong></p>
                         <p>に決定!</p>
                         <p><a href="/minecraft/relay/cool">詳しくはこちらで</a></p>
                         <p>過去に開催されたマイクラリレー</p>
