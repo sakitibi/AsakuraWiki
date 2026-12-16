@@ -32,16 +32,16 @@ export default function MinecraftRelayCool(){
             video_id: "https://youtube.com/@Memento-mori",
             time: "10:30"
         },
-        "ぼんじゅうる / ドズル社": {
-            video_id: "https://youtube.com/@bonj55",
-            time: "10:45"
-        },
         "あかさかの箱": {
             video_id: "https://youtube.com/@akasakabox",
-            time: "11:00"
+            time: "10:45"
         },
         "ぷちぷち【ぷちひなフレンズ】": {
             video_id: "https://youtube.com/@putiputi_dayo",
+            time: "11:00"
+        },
+        "ぼんじゅうる / ドズル社": {
+            video_id: "https://youtube.com/@bonj55",
             time: "11:15"
         },
         "ウパパロン": {
