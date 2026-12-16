@@ -41,7 +41,7 @@ export default function NewsPage() {
             <div className={styles.contentsWrapper}>
                 <HeaderJp handleClick={handleClick}/>
                 <div className={styles.contents}>
-                    <LeftMenuJp URL="/news/2026/12/16/1"/>
+                    <LeftMenuJp URL="/news/2026/12/16/1" rupages='false'/>
                     <main style={{ padding: '2rem', flex: 1 }}>
                         <h1>2026/12/16 大晦日にマイクラリレーを開催します!</h1>
                         <p>時間は2026年12月31日(木) 10:00〜21:00</p>
