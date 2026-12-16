@@ -72,6 +72,10 @@ export default function MinecraftRelayCool(){
             video_id: "https://youtube.com/@Rimokon",
             time: "13:00"
         },
+        "Latte": {
+            video_id: "https://youtube.com/@Latte1729",
+            time: "13:15"
+        },
     };
     useEffect(() => {
         if (typeof document !== 'undefined' && typeof window !== "undefined") {
@@ -135,6 +139,7 @@ export default function MinecraftRelayCool(){
                         </section>
                         <p>上記タイムテーブルの通り、12 月 31 日 (木) 10 時より 11 時間、連続でマインクラフトの実況を楽しんでいただけます。</p>
                         <p>推しクリエイターの動画はもちろん、普段はあまり見る機会のないクリエイターの動画も見てみてはいかがでしょうか！</p>
+                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月16日(水)</p>
                         <p><small>著者: 髙坂 結衣 タイトル発案: 野田 ひかり</small></p>
                     </main>
                     <RightMenuJp/>
