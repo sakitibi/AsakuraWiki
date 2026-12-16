@@ -92,6 +92,10 @@ export default function MinecraftRelayCool(){
             video_id: "https://youtube.com/@saamon",
             time: "14:15"
         },
+        "ぽこにゃん": {
+            video_id: "https://youtube.com/@pokonyan",
+            time: "14:30"
+        },
     };
     useEffect(() => {
         if (typeof document !== 'undefined' && typeof window !== "undefined") {
