@@ -23,7 +23,6 @@ export const TableStyles: React.CSSProperties = {
     borderStyle: 'none',
     tableLayout: 'fixed',
     fontSize: '10.0pt',
-    fontFamily: 'Arial',
     width: '0.0px'
 }
 export const TdStyles: React.CSSProperties = {
