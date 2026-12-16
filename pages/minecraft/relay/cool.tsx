@@ -30,26 +30,22 @@ export default function MinecraftRelayCool(){
         },
         "めめんともり": {
             video_id: "https://youtube.com/@Memento-mori",
-            time: "10:15"
+            time: "10:30"
         },
         "ぼんじゅうる / ドズル社": {
             video_id: "https://youtube.com/@bonj55",
-            time: "10:30"
+            time: "10:45"
         },
         "あかさかの箱": {
             video_id: "https://youtube.com/@akasakabox",
-            time: "10:45"
+            time: "11:00"
         },
         "ぷちぷち【ぷちひなフレンズ】": {
             video_id: "https://youtube.com/@putiputi_dayo",
-            time: "11:00"
+            time: "11:15"
         },
         "ウパパロン": {
             video_id: "https://youtube.com/@upapalon25",
-            time: "11:15"
-        },
-        "みぞれch": {
-            video_id: "https://youtube.com/@mizore471",
             time: "11:30"
         },
         "さかいさんだー": {
@@ -95,6 +91,14 @@ export default function MinecraftRelayCool(){
                         <p>ロシア語ページ無くてごめんなさい、</p>
                         <p>開催時間: 2026年12月31日(木) 10:00〜21:00</p>
                         <p>再生リスト: <a href={`https://youtube.com/playlist?list=${playListId}`}>ここ</a></p>
+                        <p>今年も残すところあとわずかとなりましたが、みなさんは年末をどのように過ごす予定ですか？実家に帰省する方、おせちを予約してワクワクしている方、大掃除をしてスッキリと新年を迎える方、1 年を振り返りながら来年の計画を立てる方、旅行に行く方 (うらやましいですね)。</p>
+                        <p>年末に予定がある方にとっても、著者のようにこたつからなるべく出ないよう細心の注意を払ってマイクラを楽しむ方にとっても、きっと喜んでいただけるお知らせがあります！</p>
+                        <p>12 月 31 日 (木) に、今年もマイクラリレーを開催します！</p>
+                        <p>今回で 9 回目となるマイクラリレーでは、41 組のクリエイターがリレー式でマインクラフトの動画をプレミア公開していきます。</p>
+                        <p>毎年異なるテーマでたくさんのクリエイターが繋ぐマイクラリレー。今回のテーマは「冬」に決定しました！雪合戦をしてみたり、ひんやりしたお城を建築してみたり、最近登場した氷の洞窟を探索してみたり...。参加クリエイターは、それぞれが考える「冬」をテーマにした動画を準備しています。</p>
+                        <p>12 月 31 日 (木) は著者と一緒に、部屋を暖かくして年越しそばを食べながらクールなマイクラ実況を楽しむのはいかがでしょうか？</p>
+                        <p>12 月 31 日 (木) は著者と一緒に、部屋を暖かくしてクールなマインクラフト実況を楽しむのはいかがでしょうか？</p>
+                        <p>果たして、どんなクールな動画が公開されるのか...？それぞれのチャンネルで公開される動画を楽しみにしていてください！</p>
                         <p>参加者:</p>
                         <section className={`${styles.MC_Bg_Inherit} ${styles.MC_Theme_Vanilla}`}>
                             <div className={styles.MC_articleGridA_sectionRef}></div>
@@ -122,6 +126,7 @@ export default function MinecraftRelayCool(){
                         </section>
                         <p>上記タイムテーブルの通り、12 月 31 日 (木) 10 時より 11 時間、連続でマインクラフトの実況を楽しんでいただけます。</p>
                         <p>推しクリエイターの動画はもちろん、普段はあまり見る機会のないクリエイターの動画も見てみてはいかがでしょうか！</p>
+                        <p><small>著者: 髙坂 結衣 タイトル発案: 野田 ひかり</small></p>
                     </main>
                     <RightMenuJp/>
                 </div>
