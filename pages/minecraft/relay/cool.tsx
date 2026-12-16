@@ -64,6 +64,14 @@ export default function MinecraftRelayCool(){
             video_id: "https://youtube.com/@SKNewRoles/posts",
             time: "12:30"
         },
+        "みぞれch": {
+            video_id: "https://youtube.com/@mizore471",
+            time: "12:45"
+        },
+        "りもこん": {
+            video_id: "https://youtube.com/@Rimokon",
+            time: "13:00"
+        },
     };
     useEffect(() => {
         if (typeof document !== 'undefined' && typeof window !== "undefined") {

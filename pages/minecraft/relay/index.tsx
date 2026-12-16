@@ -39,7 +39,7 @@ export default function MinecraftRelay(){
                         <p><a href="/minecraft/relay/cool">詳しくはこちらで</a></p>
                         <p>過去に開催されたマイクラリレー</p>
                         <ul>
-                            <li><a href="/miinecraft/relay/cool">マイクラリレー 2026 〜クールに決めよう！〜</a></li>
+                            <li><a href="/minecraft/relay/cool">マイクラリレー 2026 〜クールに決めよう！〜</a></li>
                             <li><a href="/minecraft/relay/many-many-many">マイクラリレー2025〜メニー！メニー！メニー!〜</a></li>
                             <li><a href="https://youtube.com/playlist?list=PLDsY7IAMYhhjb576bbS0QVR0lcrZA5INq">あさクラ4周年記念！マイクラリレー2024〜勇気をつなげよう〜</a></li>
                             <li>マイクラリレー <br/> 〜君の世界をカタチにしよう〜(2023分の振り替え)</li>
