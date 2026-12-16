@@ -24,7 +24,7 @@ export default function MinecraftRelayCool(){
     const [menuStatus, setMenuStatus] = useState<boolean>(false);
     const playListId = "PLM8yIDfVIOcU";
     const videos: Object = {
-        "アットおどろく:マルベロス": {
+        "アットおどろく:マルベロス(30分動画)": {
             video_id: "https://youtube.com/@odoroku_o_o",
             time: "10:00"
         },
@@ -64,9 +64,9 @@ export default function MinecraftRelayCool(){
             video_id: "https://youtube.com/@SKNewRoles/posts",
             time: "12:30"
         },
-        "みぞれch": {
+        "みぞれch(30分動画)": {
             video_id: "https://youtube.com/@mizore471",
-            time: "12:45"
+            time: "12:30"
         },
         "りもこん": {
             video_id: "https://youtube.com/@Rimokon",
@@ -86,7 +86,8 @@ export default function MinecraftRelayCool(){
         },
         "きゅうのすけch": {
             video_id: "https://youtube.com/@kyunosuke_odomin",
-            time: "14:00"
+            time: "14:00",
+            color: "#00bc77"
         },
         "さぁーもんch【ゆっくり実況】": {
             video_id: "https://youtube.com/@saamon",
@@ -95,6 +96,14 @@ export default function MinecraftRelayCool(){
         "ぽこにゃん": {
             video_id: "https://youtube.com/@pokonyan",
             time: "14:30"
+        },
+        "メテヲs7のゆっくり実況部屋": {
+            video_id: "https://youtube.com/@meteor_s7",
+            time: "14:45"
+        },
+        "おおはらMEN / ドズル社": {
+            video_id: "https://youtube.com/@ooharaMen",
+            time: "15:00"
         },
     };
     useEffect(() => {
@@ -126,11 +135,11 @@ export default function MinecraftRelayCool(){
                         <p>再生リスト: <a href={`https://youtube.com/playlist?list=${playListId}`}>ここ</a></p>
                         <p>今年も残すところあとわずかとなりましたが、今回の年末年始はほとんどの人が17連休。みなさんは年末をどのように過ごす予定ですか？実家に帰省する方、おせちを予約してワクワクしている方、大掃除をしてスッキリと新年を迎える方、1 年を振り返りながら来年の計画を立てる方、旅行に行く方 (うらやましいですね)。</p>
                         <p>年末に予定がある方にとっても、著者のようにこたつからなるべく出ないよう細心の注意を払ってマイクラを楽しむ方にとっても、きっと喜んでいただけるお知らせがあります！</p>
-                        <p>12 月 31 日 (木) に、今年もマイクラリレーを開催します！</p>
+                        <p>12月31日(木)に、今年もマイクラリレーを開催します！</p>
                         <p>今回で 9 回目となるマイクラリレーでは、41 組のクリエイターがリレー式でマインクラフトの動画をプレミア公開していきます。</p>
                         <p>毎年異なるテーマでたくさんのクリエイターが繋ぐマイクラリレー。今回のテーマは「冬」に決定しました！雪合戦をしてみたり、ひんやりしたお城を建築してみたり、最近登場した氷の洞窟を探索してみたり...。参加クリエイターは、それぞれが考える「冬」をテーマにした動画を準備しています。</p>
-                        <p>12 月 31 日 (木) は著者と一緒に、部屋を暖かくして年越しそばを食べながらクールなマイクラ実況を楽しむのはいかがでしょうか？</p>
-                        <p>12 月 31 日 (木) は著者と一緒に、部屋を暖かくしてクールなマインクラフト実況を楽しむのはいかがでしょうか？</p>
+                        <p>12月31日(木)は著者と一緒に、部屋を暖かくして年越しそばを食べながらクールなマイクラ実況を楽しむのはいかがでしょうか？</p>
+                        <p>12月31日(木)は著者と一緒に、部屋を暖かくしてクールなマインクラフト実況を楽しむのはいかがでしょうか？</p>
                         <p>果たして、どんなクールな動画が公開されるのか...？それぞれのチャンネルで公開される動画を楽しみにしていてください！</p>
                         <p>参加者:</p>
                         <section className={`${styles.MC_Bg_Inherit} ${styles.MC_Theme_Vanilla}`}>
@@ -149,7 +158,13 @@ export default function MinecraftRelayCool(){
                                                     <td style={TdStyles}>{value.time}</td>
                                                     <td style={TdStyles}>
                                                         {value.video_id ?
-                                                            <a className="video_link" href={video_link}>{key}</a> : key}
+                                                            <a
+                                                                style={{color: value.color ? value.color : "inherit"}}
+                                                                className="video_link"
+                                                                href={video_link}
+                                                            >
+                                                                {key}
+                                                            </a> : key}
                                                     </td>
                                                 </tr>
                                             )
@@ -158,9 +173,9 @@ export default function MinecraftRelayCool(){
                                 </table>
                             </div>
                         </section>
-                        <p>上記タイムテーブルの通り、12 月 31 日 (木) 10 時より 11 時間、連続でマインクラフトの実況を楽しんでいただけます。</p>
+                        <p>上記タイムテーブルの通り、12月31日(木)10時より 11時間、連続でマイクラの実況を楽しんでいただけます。</p>
                         <p>推しクリエイターの動画はもちろん、普段はあまり見る機会のないクリエイターの動画も見てみてはいかがでしょうか！</p>
-                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月16日(水)</p>
+                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月17日(木)</p>
                         <p><small>著者: 髙坂 結衣 タイトル発案: 野田 ひかり</small></p>
                     </main>
                     <RightMenuJp/>
