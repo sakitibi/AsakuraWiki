@@ -41,7 +41,7 @@ export function useAnalyticsUploader(isBot: boolean, user: User | null) {
         const upload = async () => {
             const compressed = gzip(JSON.stringify(ipaddress), { level: 9 });
             const bytea = '\\x' + Buffer.from(compressed).toString('hex');
-            const pathname = location.href.replace(process.env.NEXT_PUBLIC_API_BASE_URL || "", "");
+            const pathname = encodeURIComponent(location.href.replace(process.env.NEXT_PUBLIC_API_BASE_URL || "", ""));
 
             if (user) {
                 await supabaseClient.from('analytics').upsert([
