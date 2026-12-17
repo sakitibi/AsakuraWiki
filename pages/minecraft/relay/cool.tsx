@@ -151,6 +151,22 @@ export default function MinecraftRelayCool(){
             video_id: "https://youtube.com/@kiokioMinecraft",
             time: "18:00"
         },
+        "ふうはや": {
+            video_id: "https://youtube.com/@fuughaya",
+            time: "18:15"
+        },
+        "ななっし～": {
+            video_id: "https://youtube.com/@nanashi_ykr",
+            time: "18:30"
+        },
+        "しろくる": {
+            video_id: "https://youtube.com/@sirokuru",
+            time: "18:45"
+        },
+        "赤髪のとものゲーム実況チャンネル!!": {
+            video_id: "https://youtube.com/@赤髪のとも0723",
+            time: "19:00"
+        },
     };
     useEffect(() => {
         if (typeof document !== 'undefined' && typeof window !== "undefined") {
