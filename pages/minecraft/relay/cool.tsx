@@ -109,7 +109,7 @@ export default function MinecraftRelayCool(){
             video_id: "https://youtube.com/@3chunk",
             time: "15:15"
         },
-        "カラフルピーチ": {
+        "カラフルピーチ(30分動画)": {
             video_id: "https://youtube.com/@colorful_peach",
             time: "15:30"
         },
