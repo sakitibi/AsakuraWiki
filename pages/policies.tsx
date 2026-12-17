@@ -36,8 +36,9 @@ export default function Policies(){
     }, []);
 
     useEffect(() => {
+        if (!url) return;
         setRedir_url(url?.searchParams.get("redirect") ?? "");
-    }, [])
+    }, [url]);
     
     useEffect(() => {
         if (!agreed || !localStorage || !redir_url) return;
