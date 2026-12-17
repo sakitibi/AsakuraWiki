@@ -19,6 +19,7 @@ export default function Policies(){
     const [menuStatus, setMenuStatus] = useState(false);
     const [url, setUrl] = useState<URL | null>(null);
     const [agreed, setAgreed] = useState<string>("");
+    const [redir_url, setRedir_url] = useState<string>("");
 
     useEffect(() => {
         if(typeof document !== "undefined"){
@@ -33,13 +34,17 @@ export default function Policies(){
         if(!location) return;
         setUrl(new URL(location.href));
     }, []);
+
+    useEffect(() => {
+        setRedir_url(url?.searchParams.get("redirect") ?? "");
+    }, [])
     
     useEffect(() => {
-        if (!agreed || !localStorage) return;
+        if (!agreed || !localStorage || !redir_url) return;
         localStorage.setItem("terms_agree", agreed);
         if (!localStorage.getItem("terms_agree")) return;
-        location.replace(`${url?.searchParams.get("redirect") ?? "/policies"}`);
-    }, [agreed]);
+        location.replace(redir_url);
+    }, [agreed, redir_url]);
 
     const handleClick = () => {
         setMenuStatus(prev => !prev);
@@ -71,6 +76,7 @@ export default function Policies(){
                     <main style={{ padding: '2rem', flex: 1 }}>
                         <header className="pEntry__header">
                             <h1>14nin利用規約・あさクラ利用規約</h1>
+                            <p>{redir_url ? "コンテンツを閲覧するには利用規約に同意して下さい。" : ""}</p>
                         </header>
                         <p>本利用規約（以下「本規約」と言います。）には、本サービスの提供条件及び当社とユーザーの皆様との間の権利義務関係が定められています。本サービスの利用に際しては、本規約の全文をお読みいただいたうえで、本規約に同意いただく必要があります。</p>
                         <div className="p-entry__content">
