@@ -76,7 +76,7 @@ export default function Policies(){
                     <main style={{ padding: '2rem', flex: 1 }}>
                         <header className="pEntry__header">
                             <h1>14nin利用規約・あさクラ利用規約</h1>
-                            <p>{redir_url ? "コンテンツを閲覧するには利用規約に同意して下さい。" : ""}</p>
+                            {redir_url ? (<p>コンテンツを閲覧するには利用規約に同意して下さい。</p>) : null}
                         </header>
                         <p>本利用規約（以下「本規約」と言います。）には、本サービスの提供条件及び当社とユーザーの皆様との間の権利義務関係が定められています。本サービスの利用に際しては、本規約の全文をお読みいただいたうえで、本規約に同意いただく必要があります。</p>
                         <div className="p-entry__content">
