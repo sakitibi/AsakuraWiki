@@ -82,7 +82,7 @@ export function useWikiPage({
         fetchAndSetUser(supabaseClient, setUser);
         if (typeof window !== 'undefined') {
             const ua = navigator.userAgent;
-            const bot = /(Googlebot|Google-InspectionTool|AdsBot-Google|bingbot|Slurp|DuckDuckBot|YandexBot|Baiduspider|facebook\.com|HeadlessChrome)/i.test(ua);
+            const bot = /(Googlebot|Google-InspectionTool|AdsBot-Google|bingbot|Slurp|DuckDuckBot|YandexBot|Baiduspider|facebook\.com|HeadlessChrome|Google-Safety)/i.test(ua);
             setIsBot(bot);
         }
     }, []);

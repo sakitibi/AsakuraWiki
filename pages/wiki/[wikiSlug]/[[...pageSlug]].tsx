@@ -63,7 +63,7 @@ export default function WikiPage(props: WikiPageProps) {
 
         const ua = navigator.userAgent;
         const bot =
-            /(Googlebot|Google-InspectionTool|AdsBot-Google|bingbot|Slurp|DuckDuckBot|YandexBot|Baiduspider|facebook\.com|HeadlessChrome)/i.test(ua);
+            /(Googlebot|Google-InspectionTool|AdsBot-Google|bingbot|Slurp|DuckDuckBot|YandexBot|Baiduspider|facebook\.com|HeadlessChrome|Google-Safety)/i.test(ua);
 
         setIsBot(bot);
 
