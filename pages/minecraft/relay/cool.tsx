@@ -37,7 +37,7 @@ export default function MinecraftRelayCool(){
             time: "10:45"
         },
         "ぷちぷち【ぷちひなフレンズ】": {
-            video_id: "https://youtube.com/@putiputi_dayo",
+            video_id: "https://youtube.com/watch?v=4jRPQW9c8CY",
             time: "11:00"
         },
         "ぼんじゅうる / ドズル社": {
@@ -238,7 +238,10 @@ export default function MinecraftRelayCool(){
                                     </colgroup>
                                     <tbody>
                                         {Object.entries(videos).map(([key, value], index) => {
-                                            const video_link = value.video_id/* + `&list=${playListId}&index=${index + 1}`*/;
+                                            let video_link:string = value.video_id;
+                                            if (video_link.includes("watch?v=")) {
+                                                video_link = video_link + `&list=${playListId}&index=${index + 1}`;
+                                            }
                                             return (
                                                 <tr style={{height: '21.0px'}} key={`MRV-${key}`}>
                                                     <td style={TdStyles}>{value.time}</td>
