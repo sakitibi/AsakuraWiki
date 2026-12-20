@@ -188,7 +188,7 @@ export default function MinecraftRelayCool(){
             time: "20:15"
         },
         "ドズル社(30分動画)": {
-            video_id: "https://youtube.com/@dozle",
+            video_id: "https://youtube.com/watch?v=Pbz2A1AlicU",
             time: "20:30"
         },
     };
