@@ -11,7 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Call Next.js Subscribe API
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl -X POST "https://asakura-wiki.vercel.app/api/auto/subscribe" \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+          curl --fail-with-body -sS -X POST "https://asakura-wiki.vercel.app/api/auto/subscribe" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
             -H "Content-Type: application/json"
