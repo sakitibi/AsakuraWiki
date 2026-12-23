@@ -164,7 +164,7 @@ export default function MinecraftRelayCool(){
             time: "18:45"
         },
         "赤髪のとものゲーム実況チャンネル!!": {
-            video_id: "https://youtube.com/@赤髪のとも0723",
+            video_id: "https://youtube.com/watch?v=lslpLSClIYU",
             time: "19:00"
         },
         "茶子 / ゆっくり実況": {
