@@ -140,7 +140,7 @@ export default function MinecraftRelayCool(){
             time: "17:15"
         },
         "せぶーん/dgsseven": {
-            video_id: "https://youtube.com/@DGSSEVEN",
+            video_id: "https://youtube.com/watch?v=D5nt_VnxIVw",
             time: "17:30"
         },
         "HNWL5100": {
