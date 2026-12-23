@@ -148,7 +148,7 @@ export default function MinecraftRelayCool(){
             time: "17:45"
         },
         "きおきお🟢": {
-            video_id: "https://youtube.com/@kiokioMinecraft",
+            video_id: "https://youtube.com/watch?v=qV5UIoOC_RE",
             time: "18:00"
         },
         "ふうはや": {
