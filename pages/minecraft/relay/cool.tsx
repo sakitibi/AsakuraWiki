@@ -53,7 +53,7 @@ export default function MinecraftRelayCool(){
             time: "11:45"
         },
         "カズゲームズ/Gaming Kazu": {
-            video_id: "https://youtube.com/@kazukura",
+            video_id: "https://youtube.com/watch?v=uIRHQPEUh_g",
             time: "12:00"
         },
         "ヒナの隠れ家": {
@@ -69,7 +69,7 @@ export default function MinecraftRelayCool(){
             time: "12:30"
         },
         "りもこん": {
-            video_id: "https://youtube.com/@Rimokon",
+            video_id: "https://youtube.com/watch?v=cWfOzErr42g",
             time: "13:00"
         },
         "Latte": {
@@ -184,7 +184,7 @@ export default function MinecraftRelayCool(){
             time: "20:00"
         },
         "おんりー / ドズル社": {
-            video_id: "https://youtube.com/@QnlyQ",
+            video_id: "https://youtube.com/watch?v=LbSUjgxYh7U",
             time: "20:15"
         },
         "ドズル社(30分動画)": {
