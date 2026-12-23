@@ -33,7 +33,7 @@ export default function MinecraftRelayCool(){
             time: "10:30"
         },
         "あかさかの箱": {
-            video_id: "https://youtube.com/@akasakabox",
+            video_id: "https://youtube.com/watch?v=BZlhLiPuwhk",
             time: "10:45"
         },
         "ぷちぷち【ぷちひなフレンズ】": {
