@@ -49,7 +49,7 @@ export default function MinecraftRelayCool(){
             time: "11:30"
         },
         "さかいさんだー": {
-            video_id: "https://youtube.com/@Sakai_Thunder",
+            video_id: "https://youtube.com/watch?v=3xvJStFBiFQ",
             time: "11:45"
         },
         "カズゲームズ/Gaming Kazu": {
@@ -106,28 +106,28 @@ export default function MinecraftRelayCool(){
             time: "15:00"
         },
         "さんちゃんく！": {
-            video_id: "https://youtube.com/@3chunk",
+            video_id: "https://youtube.com/watch?v=Wyde21t8WpI",
             time: "15:15"
         },
         "カラフルピーチ(30分動画)": {
-            video_id: "https://youtube.com/@colorful_peach",
+            video_id: "https://youtube.com/watch?v=PX8DjS9-Mr8",
             time: "15:30"
         },
         "14人TV【公式】🌿🥺": {
-            video_id: "https://youtube.com/channel/UCJcP2mfDCtKnADrbDDjT_8g",
+            video_id: "https://youtube.com/watch?v=PuhXm8jABAA",
             time: "16:00",
             color: "#00bc77"
         },
         "よろずやちゃんねる🍭": {
-            video_id: "https://youtube.com/@official_yorozuya",
+            video_id: "https://youtube.com/watch?v=nwzWKw3KAR8",
             time: "16:15"
         },
         "ゆっくりなるたく": {
-            video_id: "https://youtube.com/@narutaku",
+            video_id: "https://youtube.com/watch?v=tNj5IpZqoL0",
             time: "16:30"
         },
         "ゆいねるch.": {
-            video_id: "https://youtube.com/@yuinel",
+            video_id: "https://youtube.com/watch?v=I7OTZJogmYY",
             time: "16:45"
         },
         "あげるくん": {
@@ -160,7 +160,7 @@ export default function MinecraftRelayCool(){
             time: "18:30"
         },
         "しろくる": {
-            video_id: "https://youtube.com/@sirokuru",
+            video_id: "https://youtube.com/watch?v=8iNAXr_7hLw",
             time: "18:45"
         },
         "赤髪のとものゲーム実況チャンネル!!": {
@@ -176,7 +176,7 @@ export default function MinecraftRelayCool(){
             time: "19:30"
         },
         "ぴくとはうす": {
-            video_id: "https://youtube.com/@p1kt",
+            video_id: "https://youtube.com/watch?v=T0Lw-X4W1To",
             time: "19:45"
         },
         "しぇいどch": {
@@ -188,7 +188,7 @@ export default function MinecraftRelayCool(){
             time: "20:15"
         },
         "ドズル社(30分動画)": {
-            video_id: "https://youtube.com/@dozle",
+            video_id: "https://youtube.com/watch?v=9iUmOCq_rrg",
             time: "20:30"
         },
     };
@@ -264,7 +264,7 @@ export default function MinecraftRelayCool(){
                         </section>
                         <p>上記タイムテーブルの通り、12月31日(木)10時より 11時間、連続でマイクラの実況を楽しんでいただけます。</p>
                         <p>推しクリエイターの動画はもちろん、普段はあまり見る機会のないクリエイターの動画も見てみてはいかがでしょうか！</p>
-                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月17日(木)</p>
+                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月25日(金)</p>
                         <p><small>著者: 髙坂 結衣 タイトル発案: 野田 ひかり</small></p>
                     </main>
                     <RightMenuJp/>
