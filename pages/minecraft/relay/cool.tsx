@@ -288,7 +288,7 @@ export default function MinecraftRelayCool(){
                 <HeaderJp handleClick={handleClick}/>
                 <div className={styles.contents}>
                     <LeftMenuJp URL="/minecraft/relay/cool" rupages="false"/>
-                    <main className={styles.MC_Theme_Vanilla} style={{ padding: '2rem', flex: 1 }}>
+                    <main className={`${styles.MC_Theme_Vanilla} ${styles.MC_Layout_Article}`} style={{ padding: '2rem', flex: 1 }}>
                         {isenabled || isBot ? (
                             <>
                                 <h1 className={`${styles.MC_Heading_1} ${styles.MC_Link_Style_RichText}`}>マイクラリレー 2026 〜クールに決めよう！〜</h1>
