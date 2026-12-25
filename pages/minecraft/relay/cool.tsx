@@ -291,7 +291,7 @@ export default function MinecraftRelayCool(){
                     <main className={styles.MC_Theme_Vanilla} style={{ padding: '2rem', flex: 1 }}>
                         {isenabled || isBot ? (
                             <>
-                                <h1 className={styles.MC_Heading_1}>マイクラリレー 2026 〜クールに決めよう！〜</h1>
+                                <h1 className={`${styles.MC_Heading_1} ${styles.MC_Link_Style_RichText}`}>マイクラリレー 2026 〜クールに決めよう！〜</h1>
                                 <p>ロシア語ページ無くてごめんなさい、</p>
                                 <p>開催時間: <strong>2026年12月31日(木) 10:00〜21:00</strong>※ 当初の2026年12月26日(土)から変更になりました。</p>
                                 <p>今回もダイジェスト動画は出しませんのでご注意下さい。</p>
@@ -346,7 +346,7 @@ export default function MinecraftRelayCool(){
                             </>
                         ) : (
                             <>
-                                <h1 className={styles.MC_Heading_1}>現在、アクセスが集中している為、ただいま一時的にSCaptcha認証を導入しています。</h1>
+                                <h1 className={`${styles.MC_Heading_1} ${styles.MC_Link_Style_RichText}`}>現在、アクセスが集中している為、ただいま一時的にSCaptcha認証を導入しています。</h1>
                                 <p>このページを閲覧する場合には<a href={scaptcha_redirurl}>SCaptcha認証</a>をして下さい。</p>
                             </>
                         )}
