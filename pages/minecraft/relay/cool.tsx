@@ -346,7 +346,7 @@ export default function MinecraftRelayCool(){
                             </>
                         ) : (
                             <>
-                                <h1 className={styles.MC_Heading_1}>アクセスが集中している為、ただいま一時的にSCaptcha認証を導入しています。</h1>
+                                <h1 className={styles.MC_Heading_1}>現在、アクセスが集中している為、ただいま一時的にSCaptcha認証を導入しています。</h1>
                                 <p>このページを閲覧する場合には<a href={scaptcha_redirurl}>SCaptcha認証</a>をして下さい。</p>
                             </>
                         )}
