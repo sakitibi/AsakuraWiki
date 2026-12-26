@@ -10,7 +10,7 @@ export function useAnalyticsUploader(isBot: boolean, user: User | null) {
 
     // PVカウンター
     useEffect(() => {
-        if (isBot || location.pathname) return;
+        if (isBot || !location.pathname) return;
         (async () => {
             try {
                 await fetch('https://counter.wikiwiki.jp/c/14ninstudio/pv/_app', { cache: 'no-store' });
