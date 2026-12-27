@@ -11,7 +11,7 @@ export function useAnalyticsUploader(isBot: boolean, user: User | null) {
 
     useEffect(() => {
         if (isBot) return;
-        setPathname(location.pathname);
+        setPathname(location.pathname === "/" ? "/index" : location.pathname);
     }, [isBot]);
 
     // PVカウンター
