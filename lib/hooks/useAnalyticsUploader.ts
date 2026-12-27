@@ -7,19 +7,27 @@ import type { IPAddress } from '@/utils/pageParts/top/indexInterfaces';
 
 export function useAnalyticsUploader(isBot: boolean, user: User | null) {
     const [ipaddress, setIpaddress] = useState<IPAddress | null>(null);
+    const [pathname, setPathname] = useState<string>("");
+
+    useEffect(() => {
+        if (isBot) return;
+        setPathname(location.pathname);
+    }, [isBot]);
 
     // PVカウンター
     useEffect(() => {
-        if (isBot || !location.pathname) return;
+        if (isBot || !pathname) return;
         (async () => {
             try {
-                await fetch('https://counter.wikiwiki.jp/c/14ninstudio/pv/_app', { cache: 'no-store' });
-                await fetch(`https://counter.wikiwiki.jp/c/14ninstudio/pv${location.pathname}`, { cache: 'no-store' });
+                await Promise.all([
+                    fetch('https://counter.wikiwiki.jp/c/14ninstudio/pv/_app', { cache: 'no-store' }),
+                    fetch(`https://counter.wikiwiki.jp/c/14ninstudio/pv${pathname}`, { cache: 'no-store' })
+                ]);
             } catch (e) {
                 console.error('counter fetch error', e);
             }
         })();
-    }, [isBot]);
+    }, [isBot, pathname]);
 
     // IP取得
     useEffect(() => {
