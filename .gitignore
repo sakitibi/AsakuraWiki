@@ -6,6 +6,7 @@ node_modules
 static
 .next
 pnpm-lock.yaml
+pnpm-workspace.yaml
 v10
 tsconfig.tsbuildinfo
 .aider*
