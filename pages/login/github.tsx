@@ -1,17 +1,27 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { supabaseClient } from '@/lib/supabaseClient';
 
 export default function GitHubLogin() {
+    const startedRef = useRef(false);
+
     useEffect(() => {
-        const Signin = async() => {
-            await supabaseClient.auth.signInWithOAuth({
+        if (startedRef.current) return;
+        startedRef.current = true;
+
+        const signIn = async () => {
+            const { error } = await supabaseClient.auth.signInWithOAuth({
                 provider: 'github',
                 options: {
                     redirectTo: `${window.location.origin}/login/inputs/`,
                 },
             });
-        }
-        Signin();
+
+            if (error) {
+                console.error('GitHub OAuth error:', error);
+            }
+        };
+
+        signIn();
     }, []);
 
     return (
