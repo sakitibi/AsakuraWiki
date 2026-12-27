@@ -66,7 +66,7 @@ export default function MinecraftRelayCool(){
             time: "12:30"
         },
         "みぞれch(30分動画)": {
-            video_id: "https://youtube.com/@mizore471",
+            video_id: "https://youtube.com/watch?v=oW0gOkKP3x4",
             time: "12:30"
         },
         "りもこん": {
@@ -78,7 +78,7 @@ export default function MinecraftRelayCool(){
             time: "13:15"
         },
         "べるちゃんねる！": {
-            video_id: "https://youtube.com/@bell_shiny",
+            video_id: "https://youtube.com/watch?v=DPjAS5maWZ4",
             time: "13:30"
         },
         "和音GAMES / わおんげーむず": {
@@ -91,7 +91,7 @@ export default function MinecraftRelayCool(){
             color: "#00bc77"
         },
         "さぁーもんch【ゆっくり実況】": {
-            video_id: "https://youtube.com/@saamon",
+            video_id: "https://youtube.com/watch?v=SnxytkcJmFU",
             time: "14:15"
         },
         "ぽこにゃん": {
@@ -265,7 +265,7 @@ export default function MinecraftRelayCool(){
                         </section>
                         <p>上記タイムテーブルの通り、12月31日(木)10時より 11時間、連続でマイクラの実況を楽しんでいただけます。</p>
                         <p>推しクリエイターの動画はもちろん、普段はあまり見る機会のないクリエイターの動画も見てみてはいかがでしょうか！</p>
-                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月27日(日)</p>
+                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月28日(月)</p>
                         <p><small>著者: 髙坂 結衣 タイトル発案: 野田 ひかり</small></p>
                     </main>
                     <RightMenuJp/>
