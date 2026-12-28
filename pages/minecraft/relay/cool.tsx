@@ -58,7 +58,7 @@ export default function MinecraftRelayCool(){
             time: "12:00"
         },
         "ヒナの隠れ家": {
-            video_id: "https://youtube.com/@HinaRuka21",
+            video_id: "https://youtube.com/watch?v=okHLr9M8xcw",
             time: "12:15"
         },
         "SKNewRoles(投稿のみ)": {
