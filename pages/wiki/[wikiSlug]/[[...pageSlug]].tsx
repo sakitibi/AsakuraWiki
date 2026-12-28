@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import Head from 'next/head';
 import Script from 'next/script';
 import { GetServerSideProps } from 'next';
@@ -12,6 +12,7 @@ import { useWikiPage } from '@/lib/hooks/useWikiPage';
 import { fetchWikiStaticData } from '@/utils/wiki/wikiServerHelpers';
 import { Page } from '@/utils/wiki/wikiFetch';
 import { editMode, designColor } from '@/utils/wiki/wiki_settings';
+import { useBotDetection } from '@/lib/hooks/useBotDetection';
 
 interface WikiPageProps {
     initialPage: Page | null;
@@ -50,26 +51,7 @@ export default function WikiPage(props: WikiPageProps) {
     /* ===============================
         Bot 判定（state）
     =============================== */
-    const [isBot, setIsBot] = useState(true);
-
-    /* ===============================
-        mount & bot detect
-    =============================== */
-    useEffect(() => {
-        if (typeof window === 'undefined') {
-            setIsBot(true);
-            return;
-        }
-
-        const ua = navigator.userAgent;
-        const bot =
-            /(Googlebot|Google-InspectionTool|AdsBot-Google|bingbot|Slurp|DuckDuckBot|YandexBot|Baiduspider|facebook\.com|HeadlessChrome|Google-Safety)/i.test(ua);
-
-        setIsBot(bot);
-
-        console.log('[UA]', ua);
-        console.log('[isBot]', bot);
-    }, []);
+    const isBot = useBotDetection();
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
