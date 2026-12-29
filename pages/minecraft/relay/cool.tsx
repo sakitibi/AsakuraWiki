@@ -26,7 +26,7 @@ export default function MinecraftRelayCool(){
     const playListId = "PLM8yIDfVIOcU";
     const videos: Object = {
         "アットおどろく:マルベロス(30分動画)": {
-            video_id: "https://youtube.com/@odoroku_o_o",
+            video_id: "https://youtube.com/watch?v=INon9PE3OVE",
             time: "10:00"
         },
         "めめんともり": {
@@ -99,7 +99,7 @@ export default function MinecraftRelayCool(){
             time: "14:30"
         },
         "メテヲs7のゆっくり実況部屋": {
-            video_id: "https://youtube.com/@meteor_s7",
+            video_id: "https://youtube.com/watch?v=7NVLHA5Sox4",
             time: "14:45"
         },
         "おおはらMEN / ドズル社": {
@@ -157,7 +157,7 @@ export default function MinecraftRelayCool(){
             time: "18:15"
         },
         "ななっし～": {
-            video_id: "https://youtube.com/@nanashi_ykr",
+            video_id: "https://youtube.com/watch?v=T35EbWRkKGo",
             time: "18:30"
         },
         "しろくる": {
@@ -265,7 +265,7 @@ export default function MinecraftRelayCool(){
                         </section>
                         <p>上記タイムテーブルの通り、12月31日(木)10時より 11時間、連続でマイクラの実況を楽しんでいただけます。</p>
                         <p>推しクリエイターの動画はもちろん、普段はあまり見る機会のないクリエイターの動画も見てみてはいかがでしょうか！</p>
-                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月28日(月)</p>
+                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月29日(火)</p>
                         <p><small>著者: 髙坂 結衣 タイトル発案: 野田 ひかり</small></p>
                     </main>
                     <RightMenuJp/>
