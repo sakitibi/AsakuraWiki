@@ -1,6 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { serialize } from 'cookie';
+import { stringifySetCookie } from 'cookie';
 
 export default async function handler(
     req: NextApiRequest,
@@ -14,19 +14,19 @@ export default async function handler(
                 get(name: string) {
                     return req.cookies[name];
                 },
-                set(name: string, value: string, options: any) {
+                set(options: any) {
                     res.setHeader(
                         'Set-Cookie',
-                        serialize(name, value, {
+                        stringifySetCookie({
                             ...options,
                             path: '/',
                         })
                     );
                 },
-                remove(name: string, options: any) {
+                remove(options: any) {
                     res.setHeader(
                         'Set-Cookie',
-                        serialize(name, '', {
+                        stringifySetCookie({
                             ...options,
                             path: '/',
                             maxAge: 0,
