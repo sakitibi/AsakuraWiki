@@ -94,7 +94,7 @@ export default function MinecraftRelayCool(){
             time: "14:15"
         },
         "ぽこにゃん": {
-            video_id: "https://youtube.com/@pokonyan",
+            video_id: "https://youtube.com/watch?v=HnlfXd8yJwA",
             time: "14:30"
         },
         "メテヲs7のゆっくり実況部屋": {
@@ -131,7 +131,7 @@ export default function MinecraftRelayCool(){
             time: "16:45"
         },
         "あげるくん": {
-            video_id: "https://youtube.com/@SHIMAJIROCH",
+            video_id: "https://youtube.com/watch?v=-xVjPoAUp10",
             time: "17:00",
             color: "#ffff00"
         },
