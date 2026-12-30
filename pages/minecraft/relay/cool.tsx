@@ -8,7 +8,6 @@ import MenuJp from '@/utils/pageParts/top/jp/Menu';
 import { useState, useEffect } from "react";
 import { TableStyles, TdStyles } from "@/pages/minecraft/vs/happy-ghast-sky-battle";
 import { GetServerSideProps } from 'next';
-import { ScaptchaSessionProps } from "@/pages/login";
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     res.setHeader(
@@ -30,7 +29,7 @@ export default function MinecraftRelayCool(){
             time: "10:00"
         },
         "めめんともり": {
-            video_id: "https://youtube.com/@Memento-mori",
+            video_id: "https://youtube.com/watch?v=aJIoPuOYxSE",
             time: "10:30"
         },
         "あかさかの箱": {
@@ -42,7 +41,7 @@ export default function MinecraftRelayCool(){
             time: "11:00"
         },
         "ぼんじゅうる / ドズル社": {
-            video_id: "https://youtube.com/@bonj55",
+            video_id: "https://youtube.com/watch?v=HlqfAKvPv0A",
             time: "11:15"
         },
         "ウパパロン": {
@@ -74,7 +73,7 @@ export default function MinecraftRelayCool(){
             time: "13:00"
         },
         "Latte": {
-            video_id: "https://youtube.com/@Latte1729",
+            video_id: "https://youtube.com/watch?v=CVkR3VZ9t-I",
             time: "13:15"
         },
         "べるちゃんねる！": {
@@ -82,11 +81,11 @@ export default function MinecraftRelayCool(){
             time: "13:30"
         },
         "和音GAMES / わおんげーむず": {
-            video_id: "https://youtube.com/@waongames",
+            video_id: "https://youtube.com/watch?v=uS8H9FEemj8",
             time: "13:45"
         },
         "きゅうのすけch": {
-            video_id: "https://youtube.com/@kyunosuke_odomin",
+            video_id: "https://youtube.com/watch?v=ynNyyV92U34",
             time: "14:00",
             color: "#00bc77"
         },
@@ -103,7 +102,7 @@ export default function MinecraftRelayCool(){
             time: "14:45"
         },
         "おおはらMEN / ドズル社": {
-            video_id: "https://youtube.com/@ooharaMen",
+            video_id: "https://youtube.com/watch?v=_GeNo5YER5Q",
             time: "15:00"
         },
         "さんちゃんく！": {
@@ -137,7 +136,7 @@ export default function MinecraftRelayCool(){
             color: "#ffff00"
         },
         "凸もり": {
-            video_id: "https://youtube.com/@totsumori-live",
+            video_id: "https://youtube.com/watch?v=PIYT0gCBtFM",
             time: "17:15"
         },
         "せぶーん/dgsseven": {
@@ -145,7 +144,7 @@ export default function MinecraftRelayCool(){
             time: "17:30"
         },
         "HNWL5100": {
-            video_id: "https://youtube.com/@HNWL5100",
+            video_id: "https://youtube.com/watch?v=rf1oWKfs4Y4",
             time: "17:45"
         },
         "きおきお🟢": {
@@ -153,7 +152,7 @@ export default function MinecraftRelayCool(){
             time: "18:00"
         },
         "ふうはや": {
-            video_id: "https://youtube.com/@fuughaya",
+            video_id: "https://youtube.com/watch?v=NSvqVBWexZ8",
             time: "18:15"
         },
         "ななっし～": {
@@ -169,11 +168,11 @@ export default function MinecraftRelayCool(){
             time: "19:00"
         },
         "茶子 / ゆっくり実況": {
-            video_id: "https://youtube.com/@chaaaco",
+            video_id: "https://youtube.com/watch?v=0EXSotBLCrM",
             time: "19:15"
         },
         "おらふくん / ドズル社": {
-            video_id: "https://youtube.com/@ORAFKUN",
+            video_id: "https://youtube.com/watch?v=6oJLat-H5bU",
             time: "19:30"
         },
         "ぴくとはうす": {
@@ -181,7 +180,7 @@ export default function MinecraftRelayCool(){
             time: "19:45"
         },
         "しぇいどch": {
-            video_id: "https://youtube.com/@shade_dorediadot",
+            video_id: "https://youtube.com/watch?v=AMzFx5ZFg2k",
             time: "20:00"
         },
         "おんりー / ドズル社": {
@@ -265,7 +264,7 @@ export default function MinecraftRelayCool(){
                         </section>
                         <p>上記タイムテーブルの通り、12月31日(木)10時より 11時間、連続でマイクラの実況を楽しんでいただけます。</p>
                         <p>推しクリエイターの動画はもちろん、普段はあまり見る機会のないクリエイターの動画も見てみてはいかがでしょうか！</p>
-                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月29日(火)</p>
+                        <p>作成: 2026年12月15日(火) 最終更新日: 2026年12月30日(水)</p>
                         <p><small>著者: 髙坂 結衣 タイトル発案: 野田 ひかり</small></p>
                     </main>
                     <RightMenuJp/>
