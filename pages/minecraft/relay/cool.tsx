@@ -45,7 +45,7 @@ export default function MinecraftRelayCool(){
             time: "11:15"
         },
         "ウパパロン": {
-            video_id: "https://youtube.com/@upapalon25",
+            video_id: "https://youtube.com/watch?v=fCAYIjzHnws",
             time: "11:30"
         },
         "さかいさんだー": {
