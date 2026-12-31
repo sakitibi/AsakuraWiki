@@ -61,7 +61,7 @@ export default function MinecraftRelayCool(){
             time: "12:15"
         },
         "SKNewRoles(投稿のみ)": {
-            video_id: "https://youtube.com/@SKNewRoles/posts",
+            video_id: "https://youtube.com/post/Ugkxly-yCCrxGyGfxPyIZpsTirfN7ShH-eOo",
             time: "12:30"
         },
         "みぞれch(30分動画)": {
