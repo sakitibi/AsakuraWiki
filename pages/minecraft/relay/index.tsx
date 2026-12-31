@@ -33,7 +33,7 @@ export default function MinecraftRelay(){
                     <main style={{ padding: '2rem', flex: 1 }}>
                         <h1>マイクラリレー</h1>
                         <p>ロシア語ページ無くてごめんなさい、</p>
-                        <p>次回のマイクラリレーは</p>
+                        <p>今回のマイクラリレーは</p>
                         <p><strong>マイクラリレー 〜クールに決めよう！〜</strong></p>
                         <p>に決定!</p>
                         <p><a href="/minecraft/relay/cool">詳しくはこちらで</a></p>

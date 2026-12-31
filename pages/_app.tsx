@@ -138,7 +138,7 @@ export default function AsakuraWiki({ Component, pageProps }: CustomAppProps) {
             {!isBot && (
                 <>
                     <div style={{ textAlign: 'center', fontSize: '30px' }}>
-                        <p><strong><a href="/news/2026/12/16/1">2026年12月31日(木)に今年のマイクラリレーを開催します!</a></strong></p>
+                        <p><strong><a href="/news/2026/12/16/1">本日、今年のマイクラリレーが開催中です!</a></strong></p>
                         <p>ぜひ見にきてください!</p>
                     </div>
                     <div style={{ textAlign: 'center', fontSize: '20px' }}>
