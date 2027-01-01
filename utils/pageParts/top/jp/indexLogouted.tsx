@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import AccessCounter from "./AccessCounter";
 
 export default function LogoutedUI(){
     useEffect(() => {
@@ -14,6 +15,7 @@ export default function LogoutedUI(){
     return(
         <>
             <h1>あさクラWikiへようこそ!</h1>
+            <AccessCounter/>
             <div className="text-dark">
                 <strong className="masthead-notice rounded-3 p-2">あさクラWikiの新機能</strong>
                 <h2>wiki restapiの使用言語をgoに変更</h2>
