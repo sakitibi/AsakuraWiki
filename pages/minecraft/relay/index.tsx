@@ -6,6 +6,7 @@ import RightMenuJp from '@/utils/pageParts/top/jp/RightMenu';
 import FooterJp from '@/utils/pageParts/top/jp/Footer';
 import MenuJp from '@/utils/pageParts/top/jp/Menu';
 import { useState, useEffect } from "react";
+import { company } from "@/utils/version";
 
 export default function MinecraftRelay(){
     const [menuStatus, setMenuStatus] = useState<boolean>(false);
@@ -32,6 +33,11 @@ export default function MinecraftRelay(){
                     <LeftMenuJp URL="/minecraft/relay" rupages="false"/>
                     <main style={{ padding: '2rem', flex: 1 }}>
                         <h1>マイクラリレー</h1>
+                        <section className="descriptions">
+                            <h2>マイクラリレーとは</h2>
+                            <p>{company}が開催する動画企画で、多数のクリエイターがテーマに沿ったマイクラ動画をリレー形式で順番にプレミア公開していくイベントです。</p>
+                            <p>開催ごとに共通のテーマが設けられ、各クリエイターが独自の解釈で企画や建築、サバイバル挑戦などの動画を制作します。</p>
+                        </section>
                         <p>ロシア語ページ無くてごめんなさい、</p>
                         {/*<p>今回のマイクラリレーは</p>
                         <p><strong>マイクラリレー 〜クールに決めよう！〜</strong></p>
