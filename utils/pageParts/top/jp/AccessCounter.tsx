@@ -44,12 +44,15 @@ export default function AccessCounter() {
 
         async function fetchTodayViews() {
             try {
-                const res = await Promise.all(PV_ENDPOINTS.map((endpoint) => fetch(endpoint, { signal: controller.signal })));
-                if (!res.some((r) => !r.ok)) return;
+                const res = await Promise.all(
+                    PV_ENDPOINTS.map((endpoint) => fetch(endpoint, { signal: controller.signal }))
+                );
+                if (res.some((r) => !r.ok)) return;
 
                 const data: PvStats = await res[0].json();
                 const editingData: EditingStats = await res[1].json();
                 const updatingData: EditingStats = await res[2].json();
+
                 if (typeof data.today === "number") {
                     setTodayViews(data.today);
                 }
