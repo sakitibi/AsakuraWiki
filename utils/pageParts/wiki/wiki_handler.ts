@@ -54,6 +54,11 @@ export const handleUpdate = async (
             return;
         }
 
+        await Promise.all([
+            fetch(`https://counter.wikiwiki.jp/c/14ninstudio/pv/updating/${wikiSlugStr}/${pageSlugStr}`),
+            fetch(`https://counter.wikiwiki.jp/c/14ninstudio/pv/updating`)
+        ]);
+
         router.push(`/wiki/${wikiSlugStr}/${pageSlugStr}`);
     } catch (e) {
         console.error(e);
@@ -86,6 +91,10 @@ export const handleEdit = async (
         const date = new Date(scaptcha_session?.created_at).getTime();
         const now = new Date().getTime();
         if (now <= date + 18e5) {
+            await Promise.all([
+                fetch(`https://counter.wikiwiki.jp/c/14ninstudio/pv/editing/${wikiSlugStr}/${pageSlugStr}`),
+                fetch(`https://counter.wikiwiki.jp/c/14ninstudio/pv/editing`)
+            ]);
             router.push(`/wiki/${wikiSlugStr}?cmd=edit&page=${pageSlugStr}`);
             return;
         } else {

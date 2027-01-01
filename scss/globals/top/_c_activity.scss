@@ -1,0 +1,244 @@
+/* 今日の閲覧数・人数・更新の回数と、特徴のページへのボタン */
+.c-activity {
+    --pad: 24px;
+    --big: 60px;
+    --sub: 30px;
+    --word: 15px;
+    --art: 143px;
+    --art-gap: 8px; /* 絵とボタンの間 */
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    margin-bottom: 26px;
+    padding: 10px 20px 11px var(--pad);
+    border-radius: 10px;
+    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, .45) 2px, transparent 0, transparent 4px), #f5f4d3;
+    color: #2b2b2b;
+    font-weight: 700;
+
+    & p {
+        margin: 0;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    & .c-activity__since {
+        color: #566b1c;
+        font-size: 15px;
+        line-height: 22px;
+    }
+    & b, & .c-activity__number {
+        font-family: Helvetica, Arial, sans-serif;
+        font-weight: 700;
+    }
+    & .c-activity__word {
+        font-size: var(--word);
+        line-height: 1;
+        transform: translateY(-.07em);
+    }
+    & .c-activity__number {
+        font-size: var(--sub);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+    }
+    & .c-activity__views {
+        color: #793327;
+    }
+    & .c-activity__people {
+        color: #a36aa5;
+    }
+    & .c-activity__updates {
+        color: #00978d;
+    }
+    & .c-activity__main, & .c-activity__lead, & .c-activity__facts {
+        display: flex;
+        align-items: baseline;
+        column-gap: 5px;
+    }
+    /* 一番大きい数字の行。閲覧数が無い時は人数の行 */
+    & .c-activity__main {
+        margin: 14px 0 18px;
+        column-gap: 6px;
+
+        & .c-activity__number {
+            font-size: var(--big);
+        }
+        /* 8 桁以上（コンマを入れて 10 文字から）は、7 桁と同じ幅に収める */
+        & .c-activity__number:has(i:nth-child(10)) {
+            font-size: calc(var(--big) * .889);
+        }
+    }
+    & .c-activity__more {
+        display: flex;
+        align-items: baseline;
+        column-gap: 20px;
+    }
+    /* 数字は 1 桁ずつの要素にする。はみ出しは clip-path で隠す (overflow だとベースラインがずれる) */
+    & i {
+        position: relative;
+        display: inline-block;
+        width: .556em; /* 書体の数字の送り幅 */
+        text-align: center;
+        font-style: normal;
+    }
+    & i.c {
+        width: .278em;
+    }
+    & i.d {
+        clip-path: inset(0);
+    }
+    & i span {
+        display: block;
+    }
+    & i .next {
+        position: absolute;
+        inset: 0;
+    }
+
+    & .c-activity__guide {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+    }
+    & .c-activity__art {
+        display: block;
+        width: var(--art);
+        height: auto;
+        margin-bottom: var(--art-gap);
+    }
+    /* 余白と下の縁は字の大きさに合わせる。.btn-primary の色は !important 付きなので、色の指定にも付ける */
+    & .btn.c-activity__button {
+        flex: none;
+        padding: .5em 1em;
+        border-radius: .25em;
+        background-color: #64801f !important;
+        border-bottom-color: #465a14 !important;
+        border-bottom-width: .1667em !important;
+        color: #fff !important;
+        font-size: 17px;
+        line-height: 1.5;
+        text-shadow: 0 .083em 0 rgba(0, 0, 0, .2);
+        white-space: nowrap;
+
+        &::before {
+            content: none;
+        }
+    }
+
+    /* 集計が無い時は、沿革の文を大きくして 2 行で置く */
+    &:not(:has(.c-activity__text)) .c-activity__since {
+        max-width: 21em;
+        font-size: 24px;
+        line-height: 1.7;
+        white-space: normal;
+        word-break: keep-all;
+    }
+}
+@media (max-width: 1199px) {
+    .c-activity {
+        --pad: 18px;
+        --big: 48px;
+        --sub: 25px;
+        --word: 13px;
+        --art: 117px;
+        padding-right: 14px;
+
+        & .c-activity__since {
+            font-size: 13px;
+        }
+        & .c-activity__main {
+            margin: 12px 0 14px;
+        }
+        & .c-activity__more {
+            column-gap: 14px;
+        }
+        &:not(:has(.c-activity__text)) .c-activity__since {
+            font-size: 20px;
+        }
+    }
+}
+/* 右の列が下に回って本文の幅が広がるので、字を大きくする */
+@media (max-width: 991px) {
+    .c-activity {
+        --pad: 22px;
+        --big: 58px;
+        --sub: 28px;
+        --word: 14px;
+        --art: 141px;
+        margin: 10px 0 -4px;
+        padding-right: 16px;
+
+        & .c-activity__since {
+            font-size: 14px;
+        }
+        &:not(:has(.c-activity__text)) .c-activity__since {
+            font-size: 23px;
+        }
+    }
+}
+/* ボタンは一番下に幅いっぱいで置き、絵はその上の右端に置く */
+@media (max-width: 719px) {
+    .c-activity {
+        --pad: 14px;
+        --big: clamp(40px, 13.6vw, 76px);
+        --sub: clamp(22px, 6.2vw, 36px);
+        --word: clamp(14px, 3.6vw, 21px);
+        --art: min(23.8vw, 100vw - 230px, 129px);
+        display: block;
+        padding: 11px var(--pad) 12px;
+
+        & .c-activity__since {
+            font-size: 13px;
+            line-height: 19px;
+            white-space: normal;
+            word-break: keep-all;
+        }
+        & .c-activity__main {
+            flex-wrap: wrap;
+            margin: 4px 0 0;
+
+            /* 単位を次の行に送るので、8 桁でも縮めずに入る */
+            & .c-activity__number:has(i:nth-child(10)) {
+                font-size: var(--big);
+            }
+
+            & .c-activity__number + .c-activity__word {
+                flex: 0 0 100%;
+                margin-top: 3px;
+            }
+        }
+        & .c-activity__more {
+            display: block;
+            margin: 11px 0 12px;
+        }
+        & .c-activity__facts {
+            margin-top: 6px;
+        }
+        & .c-activity__guide {
+            position: relative;
+            display: block;
+        }
+        & .c-activity__art {
+            position: absolute;
+            right: 0;
+            bottom: calc(100% + var(--art-gap));
+            margin: 0;
+        }
+        & .btn.c-activity__button {
+            display: block;
+            text-align: center;
+        }
+        /* 沿革の文を絵の左に置く。文が 2 行の時も、絵の高さを下回らないようにする */
+        &:not(:has(.c-activity__text)) .c-activity__since {
+            max-width: calc(100% - var(--art) - 8px);
+            min-height: calc(var(--art) * .8);
+            margin-bottom: 12px;
+            align-content: center;
+            font-size: clamp(14px, 4.2vw, 26px);
+            line-height: 1.6;
+        }
+    }
+}
