@@ -3,6 +3,7 @@ import Link from 'next/link';
 import styles from '@/css/index.module.css';
 import type { WikiCounter, WikiPage, LikedWiki } from '@/utils/pageParts/top/indexInterfaces';
 import { useState, useEffect } from 'react';
+import AccessCounter from './AccessCounter';
 
 export interface LoginedUIProps {
     wiki14ninstudioCounter: WikiCounter | null;
@@ -59,12 +60,13 @@ export default function LoginedUI({
                     あさクラWiki<span className={styles.versionBadge}>{versions[2]}</span>
                 </h1>
 
-                <section id="view-counter" className={styles.counterWidget}>
+                {/*<section id="view-counter" className={styles.counterWidget}>
                     <div className={styles.counterItem}>現在: <strong>{wiki14ninstudioCounter?.online ?? 0}</strong></div>
                     <div className={styles.counterItem}>今日: <strong>{wiki14ninstudioCounter?.today ?? 0}</strong></div>
                     <div className={styles.counterItem}>昨日: <strong>{wiki14ninstudioCounter?.yesterday ?? 0}</strong></div>
                     <div className={styles.counterItem}>合計: <strong>{wiki14ninstudioCounterTotal}</strong></div>
-                </section>
+                </section>*/}
+                <AccessCounter/>
             </header>
 
             <div className={styles.actionBlock}>
