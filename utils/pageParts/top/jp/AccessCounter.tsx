@@ -32,12 +32,49 @@ function DigitDisplay({ value, cActivity }: { value: number; cActivity: string }
     );
 }
 
+// 0から目標値まで指定時間でカウントアップするフック
+function useCountUp(target: number, duration = 1000): number {
+    const [current, setCurrent] = useState<number>(0);
+
+    useEffect(() => {
+        if (target <= 0) {
+            setCurrent(0);
+            return;
+        }
+
+        let frameId = 0;
+        const startTime = performance.now();
+
+        const step = (now: number) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // 後半にかけてゆっくり減速するイージング
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            setCurrent(Math.round(target * eased));
+
+            if (progress < 1) {
+                frameId = requestAnimationFrame(step);
+            }
+        };
+
+        frameId = requestAnimationFrame(step);
+        return () => cancelAnimationFrame(frameId);
+    }, [target, duration]);
+
+    return current;
+}
+
 export default function AccessCounter() {
-    const [todayViews, setTodayViews] = useState<number>(0);
+    const [targetViews, setTargetViews] = useState<number>(0);
     const startYear = 2021;
     const yearsActive = new Date().getFullYear() - startYear;
-    const [editors, setEditors] = useState<number>(0);
-    const [updates, setUpdates] = useState<number>(0);
+    const [targetEditors, setTargetEditors] = useState<number>(0);
+    const [targetUpdates, setTargetUpdates] = useState<number>(0);
+
+    const todayViews = useCountUp(targetViews, 3000);
+    const editors = useCountUp(targetEditors, 3000);
+    const updates = useCountUp(targetUpdates, 3000);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -54,13 +91,13 @@ export default function AccessCounter() {
                 const updatingData: EditingStats = await res[2].json();
 
                 if (typeof data.today === "number") {
-                    setTodayViews(data.today);
+                    setTargetViews(data.today);
                 }
                 if (typeof editingData.total === "number") {
-                    setEditors(editingData.total);
+                    setTargetEditors(editingData.total);
                 }
                 if (typeof updatingData.total === "number") {
-                    setUpdates(updatingData.total);
+                    setTargetUpdates(updatingData.total);
                 }
             } catch (error) {
                 if ((error as Error).name !== "AbortError") {
@@ -78,9 +115,9 @@ export default function AccessCounter() {
             <div className="c-activity">
                 <div
                     className="c-activity__text"
-                    data-updates={updates}
-                    data-people={editors}
-                    data-views={todayViews}
+                    data-updates={targetUpdates}
+                    data-people={targetEditors}
+                    data-views={targetViews}
                 >
                     <p className="visually-hidden">
                         あさクラは{startYear}年にスタートして{yearsActive}
@@ -96,7 +133,7 @@ export default function AccessCounter() {
 
                     <p className="c-activity__main" aria-hidden="true">
                         <span className="c-activity__word">今日も約</span>
-                        <DigitDisplay value={todayViews} cActivity="c-activity__views"/>
+                        <DigitDisplay value={todayViews} cActivity="c-activity__views" />
                         <span className="c-activity__word">回読まれています</span>
                     </p>
 
@@ -106,7 +143,7 @@ export default function AccessCounter() {
                             <span className="c-activity__word">人が編集に参加</span>
                         </p>
                         <p className="c-activity__facts" aria-hidden="true">
-                            <DigitDisplay value={updates} cActivity="c-activity__updates"/>
+                            <DigitDisplay value={updates} cActivity="c-activity__updates" />
                             <span className="c-activity__word">回更新</span>
                         </p>
                     </div>
