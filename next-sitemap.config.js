@@ -55,8 +55,12 @@ module.exports = {
         // ==========================================
         // 2. 既存の Store (Supabase) データを取得
         // ==========================================
-        const { data: apps_data } = await supabase.from("store.apps").select("appid")
-        const { data: devs_data } = await supabase.from("store.developers").select("developer_id")
+        const datas = await Promise.all([
+            supabase.from("store.apps").select("appid"),
+            supabase.from("store.developers").select("developer_id")
+        ]);
+        const { data: apps_data } = datas[0];
+        const { data: devs_data } = datas[1];
 
         const storePaths = (apps_data || []).map(app => ({
             loc: `/store/details/${app.appid}`,
