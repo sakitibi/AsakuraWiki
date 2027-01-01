@@ -14,20 +14,20 @@ const PV_ENDPOINTS = [
     "https://counter.wikiwiki.jp/c/14ninstudio/pv/updating"
 ];
 
-function DigitDisplay({ value }: { value: number }): ReactNode {
+function DigitDisplay({ value, cActivity }: { value: number; cActivity: string }): ReactNode {
     const formatted = value.toLocaleString("en-US");
 
     return (
-        <span className="c-activity__number">
-        {formatted.split("").map((char, index) =>
-            char === "," ? (
-                <i key={index} className="c">,</i>
-            ) : (
-                <i key={index} className="d">
-                    <span>{char}</span>
-                </i>
-            )
-        )}
+        <span className={`c-activity__number ${cActivity}`}>
+            {formatted.split("").map((char, index) =>
+                char === "," ? (
+                    <i key={index} className="c">,</i>
+                ) : (
+                    <i key={index} className="d">
+                        <span>{char}</span>
+                    </i>
+                )
+            )}
         </span>
     );
 }
@@ -96,17 +96,17 @@ export default function AccessCounter() {
 
                     <p className="c-activity__main" aria-hidden="true">
                         <span className="c-activity__word">今日も約</span>
-                        <DigitDisplay value={todayViews} />
+                        <DigitDisplay value={todayViews} cActivity="c-activity__views"/>
                         <span className="c-activity__word">回読まれています</span>
                     </p>
 
                     <div className="c-activity__more">
                         <p className="c-activity__lead" aria-hidden="true">
-                            <DigitDisplay value={editors} />
+                            <DigitDisplay value={editors} cActivity="c-activity__people" />
                             <span className="c-activity__word">人が編集に参加</span>
                         </p>
                         <p className="c-activity__facts" aria-hidden="true">
-                            <DigitDisplay value={updates} />
+                            <DigitDisplay value={updates} cActivity="c-activity__updates"/>
                             <span className="c-activity__word">回更新</span>
                         </p>
                     </div>
