@@ -13,7 +13,6 @@ import type { ScaptchaSessionProps } from "@/pages/login";
 export default function MinecraftRelayNameBosyu(){
     const [menuStatus, setMenuStatus] = useState<boolean>(false);
     const outputRef = useRef<HTMLParagraphElement>(null);
-    const formRef = useRef<HTMLFormElement>(null);
     const [user, setUser] = useState<User | null>();
     const [name, setName] = useState<string>("");
     const [isBot, setIsBot] = useState(true);
