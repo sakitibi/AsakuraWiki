@@ -1,13 +1,13 @@
 import Head from "next/head";
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asakuraMenberUserId } from '@/utils/user_list';
 import { User } from "@supabase/supabase-js";
 import { supabaseClient } from "@/lib/supabaseClient";
 import { fetchAndSetUser } from '@/lib/authGetUser';
 
 export default function BKMT_Front(){
-    const [text, setText] = useState<HTMLDivElement | null>(null);
+    const textRef = useRef<HTMLDivElement | null>(null);
     const [user, setUser] = useState<User | null>(null);
     const [isBot, setIsBot] = useState(true);
 
@@ -35,23 +35,20 @@ export default function BKMT_Front(){
     const H3Styles = "display: block;font-size: 1.17em;margin-block: 1em;margin-inline: 0px;font-weight: bold;unicode-bidi: isolate;border-width: 1px 1px 1px 15px;border-style: solid;border-color: rgb(175, 217, 101);border-image: initial;background-color: transparent;color: rgb(0, 0, 0);margin: 0.2em 0px 0.5em;padding: 0.3em 0.3em 0.15em 0.5em;";
     // Appear系統
     const MaegakiAppear = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <p>これは有志による活動であり、<a href="https://wikiwiki.jp">WIKIWIKI</a>運営は関係ございません。</p>
             <p>このWikiは申請しないと編集不可能です(<a href="/wiki/maitetsu_bkmt/sinsei">申請ここ(編集元ページのソースと編集内容書いてね)</a>)</p>
         `);
     }
 
     const OnegaiAppear = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <p><strong><span style="font-size:16px">マイ鉄ネットは悪質です、ご注意下さい。</span></strong></p>
         `);
     }
 
     const OshiraseAppear = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <div id="member-kanyu">
                 <h3 style="${H3Styles}">メンバー加入申請について</h3>
                 <p><span style="color: red;">メンバー加入申請時に、ご自身の会社名やお名前を入力しないでください。</span>荒らし行為の標的にされてしまう恐れがあります。</p>
@@ -81,8 +78,7 @@ export default function BKMT_Front(){
         `);
     }
     const MemberAppear = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <ul>
                 <li><a href="/wiki/14ninstudio/SakitibiRailway.com" target="_blank">さきちび</a></li>
                 <li><a href="https://discord.gg/zbvXxCWcg6" target="_blank">匿名</a></li>
@@ -92,16 +88,14 @@ export default function BKMT_Front(){
     }
 
     const JouhouAppear = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <p><span style="color: tomato;">企画名</span></p>
             <p>マイ鉄ネット撲滅委員会</p>
         `);
     }
 
     const SyusaiAppear = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <ul>
                 <li><a href="/wiki/14ninstudio/SakitibiRailway.com" target="_blank">さきちび</a></li>
             </ul>
@@ -109,15 +103,13 @@ export default function BKMT_Front(){
     }
 
     const KikakuNittei = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <p>2025-4-　 発足</p>
         `);
     }
 
     const detailsAppear = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <p>さきちびが立てた計画。</p>
             <p>主に活動は消されたページや迷惑ページを直したり荒らしを撲滅します。</p>
             <p>RecentDeleted・RecentCreated・編集差分ログの監視もしています。</p>
@@ -126,8 +118,7 @@ export default function BKMT_Front(){
     }
 
     const RenrakuRanAppear = () => {
-        setText(document.getElementById("text") as HTMLDivElement);
-        text!.innerHTML = (`
+        textRef.current!.innerHTML = (`
             <p>なにか直してほしいページや質問などがあれば、気軽にご質問ください。</p>
             <p><strong>過去の投稿は過去ログへ移動しました。</strong></p>
             <hr/>
@@ -203,7 +194,7 @@ export default function BKMT_Front(){
                             <button onClick={KikakuNittei}><span>企画日程</span></button>
                             <button onClick={detailsAppear}><span>詳細</span></button>
                             <button onClick={RenrakuRanAppear}><span>連絡欄</span></button>
-                            <div id='text'></div>
+                            <div id='text' ref={textRef}></div>
                         </main>
                     </div>
                     <br />
