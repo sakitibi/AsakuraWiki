@@ -46,6 +46,8 @@ export default async function handler(
                 }
             }),
         });
+        const data = await response.json();
+        console.log("response: ", data);
 
         if (!response.ok) {
             return res.status(400).json({ message: "name send failed." });
