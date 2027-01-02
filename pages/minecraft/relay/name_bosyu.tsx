@@ -67,9 +67,13 @@ export default function MinecraftRelayNameBosyu(){
                     <LeftMenuJp URL="/minecraft/relay/name_bosyu" rupages="false"/>
                     <main className={`${styles.MC_Theme_Vanilla} ${styles.MC_Layout_Article}`} style={{ padding: '2rem', flex: 1 }}>
                         <h1 className={`${styles.MC_Heading_1} ${styles.MC_Link_Style_RichText}`}>マイクラリレー 2027 名前募集</h1>
+                        <p>現在、次回のマイクラリレーのタイトル名を募集しています。</p>
+                        <p>以下のフォームから応募下さい。</p>
                         <form onSubmit={OnSubmit}>
-                            <label htmlFor="name">名前案:</label>
-                            <input type="text" id="name" name="name" onChange={(e) => setName(e.target.value)} required />
+                            <label htmlFor="name">
+                                名前案:
+                                <input type="text" id="name" name="name" onChange={(e) => setName(e.target.value)} required />
+                            </label>
                             <button type="submit">送信</button>
                         </form>
                         <p ref={outputRef}></p>
