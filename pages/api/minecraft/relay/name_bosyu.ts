@@ -21,7 +21,7 @@ export default async function handler(
         const response = await fetch("https://14ninstudio.wixsite.com/_api/form-submission-service/v4/submissions", {
             method: "POST",
             headers: {
-                authorization: "c9YpAgenZVr8LgpCRcwB7p3UrZE6lGQJEBbaJxAVdSE.eyJpbnN0YW5jZUlkIjoiNWQ4NWIyZTktOGNmNS00NzMwLWJkYWUtNjI0ZTZlOWNhMzA3IiwiYXBwRGVmSWQiOiIyMjVkZDkxMi03ZGVhLTQ3MzgtODY4OC00YjhjNjk1NWZmYzIiLCJtZXRhU2l0ZUlkIjoiYzJmYTZkYmItNWFmMS00Njg4LTg3NTUtMGFkYWJiOTNhNzUxIiwic2lnbkRhdGUiOiIyMDI3LTAxLTAyVDA0OjU5OjUyLjgzNloiLCJkZW1vTW9kZSI6ZmFsc2UsImFpZCI6Ijk2NTAwOTBhLTA2NDktNGMyYi04YzE2LWQxZTk0MzllYjExYiIsImJpVG9rZW4iOiI5ZjdmZGY1Mi1kNjA0LTAxYjgtM2FmYi02ODk0ZDUwZjA0NTYiLCJzaXRlT3duZXJJZCI6IjQwNDY0ODBjLTdhZWEtNGQ5Yy04OTU0LTRjYmI0YWZjODNjNiIsImJzIjoibjBBSTVFNHZEVDkxZEU0ekVFXzhRbVFEZmhwWXJNYVh5ZmFPNzlFS1JVVSIsInNjZCI6IjIwMjUtMDEtMDJUMTM6MTc6NTkuMDYwWiJ9",
+                authorization: "GuuizTCSfb4SbB4ju7PXWrXPzHHCkL6xLOhg75jKYVI.eyJpbnN0YW5jZUlkIjoiNWQ4NWIyZTktOGNmNS00NzMwLWJkYWUtNjI0ZTZlOWNhMzA3IiwiYXBwRGVmSWQiOiIyMjVkZDkxMi03ZGVhLTQ3MzgtODY4OC00YjhjNjk1NWZmYzIiLCJtZXRhU2l0ZUlkIjoiYzJmYTZkYmItNWFmMS00Njg4LTg3NTUtMGFkYWJiOTNhNzUxIiwic2lnbkRhdGUiOiIyMDI3LTAxLTAyVDA2OjA1OjM3LjIyNVoiLCJkZW1vTW9kZSI6ZmFsc2UsImFpZCI6Ijk2NTAwOTBhLTA2NDktNGMyYi04YzE2LWQxZTk0MzllYjExYiIsImJpVG9rZW4iOiI5ZjdmZGY1Mi1kNjA0LTAxYjgtM2FmYi02ODk0ZDUwZjA0NTYiLCJzaXRlT3duZXJJZCI6IjQwNDY0ODBjLTdhZWEtNGQ5Yy04OTU0LTRjYmI0YWZjODNjNiIsImJzIjoibjBBSTVFNHZEVDkxZEU0ekVFXzhRbVFEZmhwWXJNYVh5ZmFPNzlFS1JVVSIsInNjZCI6IjIwMjUtMDEtMDJUMTM6MTc6NTkuMDYwWiJ9",
                 referer: "https://14ninstudio.wixsite.com/sakitibi-com9/_partials/wix-thunderbolt/dist/clientWorker.7802408a.bundle.min.js",
                 "sec-fetch-site": "same-origin",
                 origin: "https://14ninstudio.wixsite.com",
@@ -41,11 +41,11 @@ export default async function handler(
                 "submission": {
                     "formId": "01f2a27e-22b0-4483-b65e-284a59c04175",
                     "submissions": {
-                        "form_field_81ea": encodeURIComponent(body.email),
-                        "uid": body.user_id,
-                        "form_field_1": encodeURIComponent(body.name),
-                        "form_field": date,
-                        "ua": encodeURIComponent(body.userAgent)
+                        form_field: date,
+                        form_field_1: encodeURIComponent(body.name),
+                        form_field_81ea: encodeURIComponent(body.email),
+                        ua: body.userAgent,
+                        uid: body.user_id
                     },
                     "status": "PENDING"
                 }
