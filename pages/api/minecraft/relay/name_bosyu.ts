@@ -30,18 +30,20 @@ export default async function handler(
             },
             body: JSON.stringify({
                 "submission": {
-                "formId": "01f2a27e-22b0-4483-b65e-284a59c04175",
-                "submissions": {
+                    "formId": "01f2a27e-22b0-4483-b65e-284a59c04175",
+                    "submissions": {
                         "form_field_81ea": encodeURIComponent(body.email),
                         "uid": body.user_id,
                         "form_field_1": encodeURIComponent(body.name),
                         "form_field": date,
                         "ua": encodeURIComponent(body.userAgent)
-                },
-                "status": "PENDING"
+                    },
+                    "status": "PENDING"
                 }
             }),
         });
+        const data = await response.json();
+        console.log("reponse: ", data);
 
         if (!response.ok) {
             return res.status(400).json({ message: "name send failed." });
