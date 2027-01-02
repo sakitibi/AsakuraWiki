@@ -15,6 +15,7 @@ export default async function handler(
         return res.status(200).json({ message: "ok" });
     } else if (req.method === "POST") {
         const body:RequestBodyProps = req.body;
+        console.log("body: ", body);
         // 時刻改ざんされないようにサーバーサイドで取得する。
         const date = new Date().toISOString();
         const response = await fetch("https://14ninstudio.wixsite.com/_api/form-submission-service/v4/submissions", {
