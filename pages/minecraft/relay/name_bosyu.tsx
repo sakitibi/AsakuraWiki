@@ -148,7 +148,7 @@ export default function MinecraftRelayNameBosyu(){
                         <h1 className={`${styles.MC_Heading_1} ${styles.MC_Link_Style_RichText}`}>マイクラリレー 2027 名前募集</h1>
                         <p>現在、次回のマイクラリレーのタイトル名を募集しています。</p>
                         <p>以下のフォームから応募下さい。</p>
-                        (isBot || isenabled ? (
+                        {(isBot || isenabled ? (
                             <>
                                 <form onSubmit={OnSubmit}>
                                     <label htmlFor="name">
@@ -161,7 +161,7 @@ export default function MinecraftRelayNameBosyu(){
                             </>
                         ) : (
                             <p><a href={`https://sakitibi.github.io/selects/e38182e38195e382afe383a957696b69e7b7a8e99b86?redirect=/minecraft/relay/name_bosyu`}>応募するためにはSCaptcha認証が必要です。</a></p>
-                        ))
+                        ))}
                         <p style={{ marginTop: "2rem", fontSize: "0.875rem", color: "#666" }}>
                             ロシア語ページ無くてごめんなさい、
                         </p>
