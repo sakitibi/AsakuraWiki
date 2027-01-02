@@ -46,6 +46,7 @@ export default function WikiPage(props: WikiPageProps) {
         deleted_wiki_list_found,
         special_wiki_list_found,
         asakura_member_list_found,
+        admin_list_found,
     } = useWikiPage(props);
 
     /* ===============================
@@ -225,12 +226,12 @@ export default function WikiPage(props: WikiPageProps) {
                                         />
                                     )}
 
-                                    {!asakura_member_list_found && (
+                                    {!asakura_member_list_found && !admin_list_found ? (
                                         <>
                                             <Script src="https://sakitibi.github.io/14ninadmanager.com/js/14nin_vignette_v2_main.js" />
                                             <Script src="https://sakitibi.github.io/14ninadmanager.com/js/14nin_vignette_v2_util.js" />
                                         </>
-                                    )}
+                                    ) : null}
                                 </div>
                             </div>
                             <footer className={`footer_${designColor} clearfix`} style={{ padding: '1.5rem', textAlign: 'center', fontSize: '0.85rem', borderTop: '1px solid rgba(0,0,0,0.08)' }}>

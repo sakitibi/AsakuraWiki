@@ -4,7 +4,7 @@ import { User } from '@supabase/auth-helpers-react';
 import { Page } from '@/utils/wiki/wikiFetch';
 import { editMode, designColor } from '@/utils/wiki/wiki_settings';
 import { special_wiki_list, ban_wiki_list, deleted_wiki_list } from '@/utils/wiki/wiki_list';
-import { asakuraMenberUserId } from '@/utils/user_list';
+import { adminerUserId, asakuraMenberUserId } from '@/utils/user_list';
 import { parseWikiContent } from '@/utils/parsePlugins';
 import { supabaseClient } from '@/lib/supabaseClient';
 import { fetchAndSetUser } from '@/lib/authGetUser';
@@ -74,6 +74,7 @@ export function useWikiPage({
     const ban_wiki_list_found = ban_wiki_list.find(value => value === wikiSlugStr);
     const deleted_wiki_list_found = deleted_wiki_list.find(value => value === wikiSlugStr);
     const asakura_member_list_found = asakuraMenberUserId.find(value => value === user?.id);
+    const admin_list_found = adminerUserId.find(value => value === user?.id);
 
     useBeforeUnload(isEdit, content !== beforeContent);
     useWikiRedirect(wikiSlugStr, pageSlugStr, url, router);
@@ -180,5 +181,6 @@ export function useWikiPage({
         ban_wiki_list_found,
         deleted_wiki_list_found,
         asakura_member_list_found,
+        admin_list_found,
     };
 }
