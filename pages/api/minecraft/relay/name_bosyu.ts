@@ -17,26 +17,30 @@ export default async function handler(
         const body:RequestBodyProps = req.body;
         // 時刻改ざんされないようにサーバーサイドで取得する。
         const date = new Date().toISOString();
-        const response = await fetch("https://sakitibi-com9.webnode.jp/api/minecraft/relay/name-bosyu", {
+        const response = await fetch("https://14ninstudio.wixsite.com/_api/form-submission-service/v4/submissions", {
             method: "POST",
             headers: {
-                "user-agent": body.userAgent,
-                origin: "https://sakitibi-com9.webnode.jp",
-                accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-                "sec-fetch-dest": "document",
-                referer: "https://sakitibi-com9.webnode.jp/api/minecraft/relay/name-bosyu/",
-                "sec-fetch-user": "?1",
-                "content-type": "application/x-www-form-urlencoded",
-                "cache-control": "max-age=0",
-                "upgrade-insecure-requests": "1",
-                "sec-ch-ua-mobile": "?0",
-                "sec-ch-ua": "\"Microsoft Edge\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+                "content-type": "application/json",
+                accept: "application/json, text/plain, */*",
+                "x-wix-brand": "wix",
+                commonconfig: "%7B%22brand%22%3A%22wix%22%2C%22host%22%3A%22VIEWER%22%2C%22BSI%22%3A%22a001d450-11f7-40f1-be91-b8764ac62038%7C1%22%2C%22siteRevision%22%3A%22123%22%2C%22renderingFlow%22%3A%22NONE%22%2C%22language%22%3A%22ja%22%2C%22locale%22%3A%22ja-jp%22%2C%22currency%22%3A%22JPY%22%7D",
+                "sec-fetch-mode": "cors",
                 "accept-encoding": "gzip, deflate, br, zstd",
-                cookie: "preferred_lang=ja",
-                "sec-fetch-mode": "navigate",
+                "user-agent": body.userAgent,
             },
-            body: 
-            `wnd_EmailField_99971798859811255584=${encodeURIComponent(body.email)}&wnd_ShortTextField_2871798859827548206=${encodeURIComponent(body.user_id)}&wnd_ShortTextField_7861798859693836465=${encodeURIComponent(body.name)}&wnd_ShortTextField_63231798859781098798=${encodeURIComponent(date)}&wnd_ShortTextField_97931798859794422555=${encodeURIComponent(body.userAgent)}&send=wnd_FormBlock_76061798859599846115`,
+            body: JSON.stringify({
+                "submission": {
+                "formId": "01f2a27e-22b0-4483-b65e-284a59c04175",
+                "submissions": {
+                        "form_field_81ea": encodeURIComponent(body.email),
+                        "uid": body.user_id,
+                        "form_field_1": encodeURIComponent(body.name),
+                        "form_field": date,
+                        "ua": encodeURIComponent(body.userAgent)
+                },
+                "status": "PENDING"
+                }
+            }),
         });
 
         if (!response.ok) {
