@@ -8,6 +8,7 @@ export function proxy(_: NextRequest) {
         connect-src
         'self'
         https://sakitibi.github.io
+        https://sakitibi-com9.webnode.jp
         https://www.googletagmanager.com
         https://wikiwiki.jp
         https://counter.wikiwiki.jp
