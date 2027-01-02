@@ -42,7 +42,7 @@ export default async function handler(
                     "formId": "01f2a27e-22b0-4483-b65e-284a59c04175",
                     "submissions": {
                         form_field: date,
-                        form_field_1: encodeURIComponent(body.name),
+                        form_field_1: body.name,
                         form_field_81ea: body.email,
                         ua: body.userAgent,
                         uid: body.user_id
